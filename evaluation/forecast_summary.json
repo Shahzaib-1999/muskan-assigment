@@ -1,0 +1,82 @@
+{
+  "reconciliation": {
+    "total_records": 395,
+    "fitted_months": 21,
+    "fitted_total": 383,
+    "excluded": {
+      "2024-12": 1,
+      "2026-10": 11
+    },
+    "reconciles": true,
+    "max_month": "2026-09",
+    "max_value": 80
+  },
+  "rolling_origin": {
+    "Naive (last)": {
+      "MAE": 6.111,
+      "RMSE": 10.919,
+      "n_origins": 9
+    },
+    "Moving average (3)": {
+      "MAE": 7.012,
+      "RMSE": 12.223,
+      "n_origins": 9
+    },
+    "Holt damped ETS": {
+      "MAE": 5.929,
+      "RMSE": 9.119,
+      "n_origins": 9
+    },
+    "ARIMA(1,1,1)": {
+      "MAE": 6.063,
+      "RMSE": 11.24,
+      "n_origins": 9
+    },
+    "Prophet": {
+      "MAE": 5.901,
+      "RMSE": 11.278,
+      "n_origins": 9
+    }
+  },
+  "rolling_origin_spike_capped": {
+    "Naive (last)": {
+      "MAE": 4.296,
+      "RMSE": 5.504,
+      "n_origins": 9
+    },
+    "Moving average (3)": {
+      "MAE": 5.198,
+      "RMSE": 6.599,
+      "n_origins": 9
+    },
+    "Holt damped ETS": {
+      "MAE": 4.993,
+      "RMSE": 6.106,
+      "n_origins": 9
+    },
+    "ARIMA(1,1,1)": {
+      "MAE": 4.248,
+      "RMSE": 5.55,
+      "n_origins": 9
+    },
+    "Prophet": {
+      "MAE": 4.086,
+      "RMSE": 5.043,
+      "n_origins": 9
+    }
+  },
+  "best_model": "Holt damped ETS",
+  "oct_2026_pace_extrapolated": 37.88888888888889,
+  "capped_spike_forecast_2027_total": {
+    "Holt damped ETS (spike capped)": 489.9137907766896,
+    "Prophet (spike capped)": 488.75848717346963
+  },
+  "note_on_best": "Holt ETS wins RMSE mainly because it follows the Sep-2026 spike; it extrapolates ~180/month by Dec-2027 which is implausible given the partial Oct-2026 pace. Treat as scenario, not prediction.",
+  "best_model_total_2027": 1607.0554441970794,
+  "limitations": [
+    "21 monthly points cannot support seasonality or reliable trend estimation.",
+    "Counts measure what the archive RECORDED; coverage/curation changes (e.g. the Sep-2026 batch of 80) drive the series, so this says nothing about global attack prevalence.",
+    "Rolling-origin uses only 9 origins x 3 steps: error estimates are very noisy and dominated by the Sep-2026 spike.",
+    "Intervals for naive/MA/ETS are heuristic random-walk bands; ARIMA/Prophet intervals assume model correctness."
+  ]
+}

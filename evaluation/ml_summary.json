@@ -1,0 +1,90 @@
+{
+  "severity": {
+    "classes": [
+      "info",
+      "medium",
+      "high",
+      "critical"
+    ],
+    "n_train": 308,
+    "n_test": 78,
+    "test_class_counts": {
+      "high": 33,
+      "medium": 20,
+      "info": 18,
+      "critical": 7
+    },
+    "train_class_counts": {
+      "high": 124,
+      "medium": 74,
+      "info": 69,
+      "critical": 41
+    },
+    "embedding_backend": "LSA (TF-IDF + SVD-100) offline stand-in, NOT a transformer",
+    "leakage_ablation_random_forest": {
+      "text only": {
+        "f1_macro": 0.3599299251473165,
+        "accuracy": 0.5512820512820513
+      },
+      "text+meta (main)": {
+        "f1_macro": 0.4572362278244631,
+        "accuracy": 0.6025641025641025
+      },
+      "main + incident_kind removed": {
+        "f1_macro": 0.4114145080569763,
+        "accuracy": 0.6153846153846154
+      },
+      "main + is_landmark_event (LEAKY)": {
+        "f1_macro": 0.5095466863759547,
+        "accuracy": 0.6153846153846154
+      }
+    },
+    "best_model": "XGBoost",
+    "selection_rule": "highest 5-fold CV macro-F1 on TRAIN (test set not used for selection)",
+    "n_errors_best": 34
+  },
+  "harm": {
+    "selection_rule": "highest 5-fold CV macro-F1 on TRAIN",
+    "n_train": 316,
+    "n_test": 79,
+    "train_pos_rate": 0.3670886075949367,
+    "test_pos_rate": 0.31645569620253167,
+    "best_model": "SVM (RBF)",
+    "caveat": "real_harm_confirmed=0 means harm was NOT CONFIRMED in the archive; it does not prove no harm occurred."
+  },
+  "multilabel": {
+    "best_model": "Embedding + OvR LR",
+    "selection_rule": "highest 5-fold CV micro-F1 on TRAIN",
+    "labels_evaluable_macro": [
+      "MCP",
+      "IPI",
+      "ROGUE",
+      "CRED",
+      "EXFIL",
+      "WEAPON",
+      "SUPPLY",
+      "INFRA",
+      "SANDBOX",
+      "GOV",
+      "EVAL",
+      "OTHER"
+    ],
+    "test_support": {
+      "MCP": 1,
+      "IPI": 7,
+      "ROGUE": 8,
+      "CRED": 13,
+      "EXFIL": 11,
+      "WEAPON": 19,
+      "SUPPLY": 6,
+      "INFRA": 12,
+      "SANDBOX": 4,
+      "GOV": 17,
+      "EVAL": 19,
+      "OTHER": 1
+    },
+    "embedding_backend": "LSA (TF-IDF + SVD-100) offline stand-in, NOT a transformer"
+  },
+  "split_cut": "2026-09-04",
+  "seed": 42
+}

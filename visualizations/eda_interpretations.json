@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "file": "visualizations/01_attack_types.png",
+    "title": "Attack categories",
+    "interpretation": "GOV is the most frequent label (67 of 395 records, 17.0%); the 12 labels sum to 511 because 113 records carry 2-3 labels. GOV is largely policy/news items, not attacks.",
+    "cyber_implication": "Policy/governance items inflate counts relative to technical attack classes; real attack surface is CRED, WEAPON, IPI, INFRA and SUPPLY.",
+    "actionable_insight": "Prioritise controls for CRED/IPI/SUPPLY/INFRA first; report GOV separately so attack statistics are not diluted."
+  },
+  {
+    "id": 2,
+    "file": "visualizations/02_severity.png",
+    "title": "Severity distribution",
+    "interpretation": "High dominates (157, 39.7%); critical 48; low only 9 (2.3%). 'info' (87) are non-incident items.",
+    "cyber_implication": "Severe skew toward high/critical means most archived events are serious, but 'low' is almost absent: severity models cannot learn it.",
+    "actionable_insight": "Exclude 'low' from supervised severity modelling (n=9) and treat it with rules; use class-weighting for the rest."
+  },
+  {
+    "id": 3,
+    "file": "visualizations/03_harm.png",
+    "title": "Confirmed harm",
+    "interpretation": "141 records (35.7%) have confirmed real-world harm; 254 do not.",
+    "cyber_implication": "'Not confirmed' does NOT mean 'no harm': research/policy items could never carry confirmed harm, so labels are biased by record type.",
+    "actionable_insight": "Report harm as 'confirmed vs unconfirmed' and never as a safety guarantee; model harm only with this caveat."
+  },
+  {
+    "id": 4,
+    "file": "visualizations/04_monthly_trend.png",
+    "title": "Monthly trend",
+    "interpretation": "Counts rise from ~7/month in early 2025 to ~26/month in Apr-Aug 2026, with a sharp spike in 2026-09 (80). 2026-10 is partial.",
+    "cyber_implication": "Growth may reflect archive coverage and curation batches, not just more attacks; the Sept-2026 spike is likely an ingestion batch.",
+    "actionable_insight": "Do not quote this as attack-rate growth; use it only as 'recorded items' and drop the partial month when forecasting."
+  },
+  {
+    "id": 5,
+    "file": "visualizations/05_yearly_quarterly.png",
+    "title": "Yearly and quarterly counts",
+    "interpretation": "2024: 1, 2025: 121, 2026 (to Oct): 273. 2026 already holds 69.1% of all records; 2026Q3 is the peak (135).",
+    "cyber_implication": "Uneven coverage windows (1 month in 2024, 10 in 2026) make year-on-year comparison unreliable.",
+    "actionable_insight": "Compare rates per month rather than raw yearly totals; document the coverage window in every report."
+  },
+  {
+    "id": 6,
+    "file": "visualizations/06_regions.png",
+    "title": "Regions",
+    "interpretation": "GLOBAL accounts for 321 region tags (78.5%); the next largest is US (36).",
+    "cyber_implication": "Most items are not geographically attributable, so region is a weak predictor and cannot support regional risk claims.",
+    "actionable_insight": "Avoid region-specific conclusions; use region only as a context filter."
+  },
+  {
+    "id": 7,
+    "file": "visualizations/07_ai_involvement.png",
+    "title": "AI involvement",
+    "interpretation": "386 records (97.7%) have confirmed AI involvement; only 9 are disputed/unverified/not-applicable.",
+    "cyber_implication": "Near-constant field: it carries little predictive signal but flags the few disputed items that need analyst review.",
+    "actionable_insight": "Route disputed/unverified records to human review; ignore the field for modelling."
+  },
+  {
+    "id": 8,
+    "file": "visualizations/08_incident_kind.png",
+    "title": "Incident kind",
+    "interpretation": "Only 162 records (41.0%) are real incidents; research (91), policy (72), vulnerability (55) and reports (15) make up the rest.",
+    "cyber_implication": "Mixing kinds means 'incident counts' overstate realised attacks. policy/report records are always 'info' severity.",
+    "actionable_insight": "Filter to incident_kind=incident for real-world loss statistics; use the rest for threat intel."
+  },
+  {
+    "id": 9,
+    "file": "visualizations/09_attack_vs_severity.png",
+    "title": "Attack vs severity",
+    "interpretation": "SUPPLY has the most critical items (16), WEAPON 16; GOV is entirely 'info' (64).",
+    "cyber_implication": "Supply-chain and weaponisation events carry the highest severity; governance items never do.",
+    "actionable_insight": "Rank supply-chain (package/model/plugin provenance) controls first; gate agent dependencies."
+  },
+  {
+    "id": 10,
+    "file": "visualizations/10_attack_vs_harm.png",
+    "title": "Attack vs confirmed harm",
+    "interpretation": "CRED (84%) and ROGUE (84%) show the highest confirmed-harm rates (EXFIL n=2 is too small); GOV and SANDBOX are 0%.",
+    "cyber_implication": "Credential theft and rogue-agent behaviour more often cause real damage; SANDBOX/GOV items are mostly research or policy (0 confirmed).",
+    "actionable_insight": "Protect secrets first (vaulting, short-lived tokens) and constrain agent autonomy; treat 0% as 'unconfirmed'."
+  },
+  {
+    "id": 11,
+    "file": "visualizations/11_confidence.png",
+    "title": "Confidence level",
+    "interpretation": "339 records (85.8%) are grade 'a'; grades c/d total 5.",
+    "cyber_implication": "Evidence quality is high overall, but low-grade items exist and must be flagged before any automated decision.",
+    "actionable_insight": "Require analyst approval when confidence is below 'a'."
+  },
+  {
+    "id": 12,
+    "file": "visualizations/12_landmark.png",
+    "title": "Landmark events",
+    "interpretation": "137 landmark events (34.7%); 89.6% of critical items are landmark.",
+    "cyber_implication": "Landmark almost implies critical -> using it to predict severity would be circular (target leakage).",
+    "actionable_insight": "Exclude is_landmark_event from severity models; keep as a reporting highlight."
+  },
+  {
+    "id": 13,
+    "file": "visualizations/13_source_counts.png",
+    "title": "Source counts and domains",
+    "interpretation": "source_count is 1 for all 395 records; the top domain is genai.owasp.org (21).",
+    "cyber_implication": "Single-source records mean no corroboration, so each claim depends on one reference; top-10 domains cover 31% of records.",
+    "actionable_insight": "Drop source_count from models; show the primary URL as citation and warn when only one source supports a claim."
+  },
+  {
+    "id": 14,
+    "file": "visualizations/14_cooccurrence.png",
+    "title": "Attack co-occurrence heatmap",
+    "interpretation": "Strongest pairs: IPI+EXFIL (24), CRED+SUPPLY (19), CRED+INFRA (7).",
+    "cyber_implication": "Injection->exfiltration and supply-chain->credential theft are common kill-chain links; single-label models miss them.",
+    "actionable_insight": "Build detections for chains (IPI->EXFIL, SUPPLY->CRED), e.g. block outbound data after untrusted-content ingestion."
+  },
+  {
+    "id": 15,
+    "file": "visualizations/15_wordcloud.png",
+    "title": "Word cloud",
+    "interpretation": "Most frequent content words include code, data, CVE, MCP, attacker, prompt, credentials and vendor names (OpenAI, Claude, Anthropic); label-leak sentences are removed and generic words filtered.",
+    "cyber_implication": "Vocabulary shows code execution, credentials, prompts/injection and MCP tooling as the recurring AI-agent risk themes; vendor names show coverage concentrates on a few major AI vendors.",
+    "actionable_insight": "Use these terms to seed detection keywords and RAG query expansion."
+  },
+  {
+    "id": 16,
+    "file": "visualizations/16_labels_per_record.png",
+    "title": "Labels per record",
+    "interpretation": "282 single-label, 110 two-label, 3 three-label records (28.6% multi-label).",
+    "cyber_implication": "Over a quarter of incidents span several tactics, so multi-label classification is necessary.",
+    "actionable_insight": "Report all labels per incident; do not collapse to the first tag."
+  },
+  {
+    "id": 17,
+    "file": "visualizations/17_severity_over_time.png",
+    "title": "Severity over time",
+    "interpretation": "Critical items by year: {2025: 9, 2026: 39}. The mix stays high/critical-heavy while volume grows.",
+    "cyber_implication": "Volume growth is not accompanied by a drop in severe items.",
+    "actionable_insight": "Plan analyst capacity for rising volume; automate triage of info/medium items."
+  },
+  {
+    "id": 18,
+    "file": "visualizations/18_text_length.png",
+    "title": "Text length",
+    "interpretation": "Median words: incident 65, policy 44, report 77, research 94, vulnerability 71.",
+    "cyber_implication": "Short texts (policy/report) give TF-IDF models little signal; long ones allow richer retrieval.",
+    "actionable_insight": "Chunk long summaries for RAG and keep titles as extra retrieval fields."
+  }
+]

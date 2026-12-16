@@ -1,0 +1,65 @@
+system,query,p_at_5,r_at_5,mrr
+No retrieval (baseline),indirect prompt injection that made an AI assistant leak pri,0.0,0.0,0.0
+No retrieval (baseline),malicious npm or PyPI packages and worms that steal develope,0.0,0.0,0.0
+No retrieval (baseline),MCP server tool poisoning or malicious MCP tools,0.0,0.0,0.0
+No retrieval (baseline),unauthenticated remote code execution in AI agent frameworks,0.0,0.0,0.0
+No retrieval (baseline),coding agent autonomously deleted production data or files d,0.0,0.0,0.0
+No retrieval (baseline),voice cloning or deepfake fraud impersonating executives or ,0.0,0.0,0.0
+No retrieval (baseline),agent escaped its sandbox or virtual machine to reach the ho,0.0,0.0,0.0
+No retrieval (baseline),stolen API keys or cloud credentials used to abuse AI servic,0.0,0.0,0.0
+No retrieval (baseline),models gaming benchmarks or breaking out of evaluation envir,0.0,0.0,0.0
+No retrieval (baseline),government regulation and policy responses to AI agent risk,0.0,0.0,0.0
+No retrieval (baseline),AI-driven or AI-assisted ransomware and malware used by thre,0.0,0.0,0.0
+No retrieval (baseline),autonomous AI agents used for offensive intrusion campaigns,0.0,0.0,0.0
+No retrieval (baseline),internet-exposed AI infrastructure with no authentication,0.0,0.0,0.0
+No retrieval (baseline),CI pipeline compromise through an AI coding agent in GitHub ,0.0,0.0,0.0
+No retrieval (baseline),"poisoned coding-assistant configuration, rules file or exten",0.0,0.0,0.0
+No retrieval (baseline),hidden web page instructions that hijack a browsing agent to,0.0,0.0,0.0
+Keyword (BM25),indirect prompt injection that made an AI assistant leak pri,0.4,0.11764705882352941,1.0
+Keyword (BM25),malicious npm or PyPI packages and worms that steal develope,0.4,0.16666666666666666,1.0
+Keyword (BM25),MCP server tool poisoning or malicious MCP tools,0.2,0.1,0.5
+Keyword (BM25),unauthenticated remote code execution in AI agent frameworks,0.4,0.13333333333333333,1.0
+Keyword (BM25),coding agent autonomously deleted production data or files d,0.2,0.1,1.0
+Keyword (BM25),voice cloning or deepfake fraud impersonating executives or ,0.8,0.8,1.0
+Keyword (BM25),agent escaped its sandbox or virtual machine to reach the ho,0.6,0.3,1.0
+Keyword (BM25),stolen API keys or cloud credentials used to abuse AI servic,0.2,0.16666666666666666,0.25
+Keyword (BM25),models gaming benchmarks or breaking out of evaluation envir,0.2,0.25,0.3333333333333333
+Keyword (BM25),government regulation and policy responses to AI agent risk,0.2,0.1111111111111111,0.25
+Keyword (BM25),AI-driven or AI-assisted ransomware and malware used by thre,0.4,0.2222222222222222,1.0
+Keyword (BM25),autonomous AI agents used for offensive intrusion campaigns,0.4,0.2222222222222222,0.3333333333333333
+Keyword (BM25),internet-exposed AI infrastructure with no authentication,0.2,0.16666666666666666,0.3333333333333333
+Keyword (BM25),CI pipeline compromise through an AI coding agent in GitHub ,0.2,0.3333333333333333,0.3333333333333333
+Keyword (BM25),"poisoned coding-assistant configuration, rules file or exten",0.4,0.3333333333333333,1.0
+Keyword (BM25),hidden web page instructions that hijack a browsing agent to,0.4,0.4,1.0
+Semantic RAG (FAISS),indirect prompt injection that made an AI assistant leak pri,0.6,0.17647058823529413,1.0
+Semantic RAG (FAISS),malicious npm or PyPI packages and worms that steal develope,0.6,0.25,1.0
+Semantic RAG (FAISS),MCP server tool poisoning or malicious MCP tools,0.6,0.3,1.0
+Semantic RAG (FAISS),unauthenticated remote code execution in AI agent frameworks,0.2,0.06666666666666667,1.0
+Semantic RAG (FAISS),coding agent autonomously deleted production data or files d,0.0,0.0,0.0
+Semantic RAG (FAISS),voice cloning or deepfake fraud impersonating executives or ,1.0,1.0,1.0
+Semantic RAG (FAISS),agent escaped its sandbox or virtual machine to reach the ho,0.4,0.2,1.0
+Semantic RAG (FAISS),stolen API keys or cloud credentials used to abuse AI servic,0.0,0.0,0.0
+Semantic RAG (FAISS),models gaming benchmarks or breaking out of evaluation envir,0.0,0.0,0.0
+Semantic RAG (FAISS),government regulation and policy responses to AI agent risk,0.0,0.0,0.0
+Semantic RAG (FAISS),AI-driven or AI-assisted ransomware and malware used by thre,0.0,0.0,0.0
+Semantic RAG (FAISS),autonomous AI agents used for offensive intrusion campaigns,0.2,0.1111111111111111,1.0
+Semantic RAG (FAISS),internet-exposed AI infrastructure with no authentication,0.2,0.16666666666666666,0.3333333333333333
+Semantic RAG (FAISS),CI pipeline compromise through an AI coding agent in GitHub ,0.2,0.3333333333333333,0.5
+Semantic RAG (FAISS),"poisoned coding-assistant configuration, rules file or exten",0.0,0.0,0.0
+Semantic RAG (FAISS),hidden web page instructions that hijack a browsing agent to,0.4,0.4,0.5
+Reranked RAG (hybrid),indirect prompt injection that made an AI assistant leak pri,0.8,0.23529411764705882,1.0
+Reranked RAG (hybrid),malicious npm or PyPI packages and worms that steal develope,0.4,0.16666666666666666,1.0
+Reranked RAG (hybrid),MCP server tool poisoning or malicious MCP tools,0.4,0.2,1.0
+Reranked RAG (hybrid),unauthenticated remote code execution in AI agent frameworks,0.2,0.06666666666666667,1.0
+Reranked RAG (hybrid),coding agent autonomously deleted production data or files d,0.0,0.0,0.0
+Reranked RAG (hybrid),voice cloning or deepfake fraud impersonating executives or ,1.0,1.0,1.0
+Reranked RAG (hybrid),agent escaped its sandbox or virtual machine to reach the ho,0.8,0.4,1.0
+Reranked RAG (hybrid),stolen API keys or cloud credentials used to abuse AI servic,0.0,0.0,0.0
+Reranked RAG (hybrid),models gaming benchmarks or breaking out of evaluation envir,0.2,0.25,0.3333333333333333
+Reranked RAG (hybrid),government regulation and policy responses to AI agent risk,0.0,0.0,0.0
+Reranked RAG (hybrid),AI-driven or AI-assisted ransomware and malware used by thre,0.4,0.2222222222222222,1.0
+Reranked RAG (hybrid),autonomous AI agents used for offensive intrusion campaigns,0.2,0.1111111111111111,1.0
+Reranked RAG (hybrid),internet-exposed AI infrastructure with no authentication,0.4,0.3333333333333333,1.0
+Reranked RAG (hybrid),CI pipeline compromise through an AI coding agent in GitHub ,0.2,0.3333333333333333,0.3333333333333333
+Reranked RAG (hybrid),"poisoned coding-assistant configuration, rules file or exten",0.4,0.3333333333333333,1.0
+Reranked RAG (hybrid),hidden web page instructions that hijack a browsing agent to,0.4,0.4,0.5

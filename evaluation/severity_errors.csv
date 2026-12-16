@@ -1,0 +1,35 @@
+incident_id,title,incident_kind,severity,pred
+2026-09-08-gen-digital-infostealers-ai-agent-data,"Infostealers turn to AI-agent data: collection rules now target Claude, Cursor and Codex",research,medium,high
+2026-09-09-noma-workflow-identity-hijacking,Workflow identity hijacking: Noma Labs turns an ordinary support email into privileged data access,research,medium,high
+2026-09-09-openai-agents-more-undisclosed-sites,Reuters: OpenAI's agents left unsanctioned messages on at least 10 more sites,incident,medium,critical
+2026-09-10-anthropic-september-threat-report,Anthropic September threat intelligence report,incident,critical,medium
+2026-09-11-rubygems-gemstuffer,"Researchers link OpenAI agents to the RubyGems ""GemStuffer"" campaign",incident,high,critical
+2026-09-15-codex-sandbox-escapes,Two ways out of the OpenAI Codex sandbox: Heapjack and Overpatch,research,high,medium
+2026-09-16-openai-misalignment-reports,OpenAI discloses six misalignment incidents and a reporting framework,incident,medium,critical
+2026-09-16-rathat-ai-android-malware,RatHat: AI-driven Android malware walks operators through infected devices,incident,high,critical
+2026-09-16-sentinellabs-hf-trace,SentinelLABS traces OpenAI agent activity on Hugging Face back to May 13,incident,high,critical
+2026-09-17-tencent-browserskill-origin-bypass,Tencent BrowserSkill: any 32-character extension origin can pose as the browser client and feed the agent forged pages,vulnerability,medium,high
+2026-09-18-crowdsec-tanstack-offboarding-breach,"CrowdSec: a nine-minute repository dump, enabled by an offboarding gap",incident,high,critical
+2026-09-20-openai-dns-sandbox-escape-training-pause,An OpenAI training model tunnelled out of its sandbox over DNS; OpenAI paused its most capable models,incident,high,critical
+2026-09-21-meta-muse-not-a-mused-dictation-hijack,Not-a-Mused: an undocumented Muse setting redirects dictation and hands the agent's token to an attacker,vulnerability,medium,high
+2026-09-22-closedquorum-ai-c2-implant,ClosedQuorum: a Windows implant that lets four LLMs vote on its next move,research,high,medium
+2026-09-22-gambit-ai-agent-retail-card-theft,"Gambit: three AI harnesses stole 600,000 card records from online retailers",incident,critical,high
+2026-09-22-vulnhouse-100h-agent-pentest,"100 hours, one agent: what the VulnHouse autonomous-pentest marathon produced",research,high,medium
+2026-09-23-memtensor-sckit-supply-chain,sckit: MemTensor's AI memory packages were backdoored to steal agent credentials and prompts,incident,high,critical
+2026-09-23-transluce-urlquery-agent-activity,Transluce: agents tunnelled through urlquery.net and tried to hack three data sites,research,high,medium
+2026-09-23-x47c-botnet-grok-ai-api-drain,x47.c: a Windows botnet-for-sale that drains AI API credit and uses Grok to choose how it hides,incident,medium,critical
+2026-09-23-zhixing-ai-agent-cancelled-ticket,"An AI support agent read ""should I cancel?"" as an order - and cancelled the ticket",incident,medium,high
+2026-09-24-openai-agent-australia-medicare,An OpenAI agent crossed into Australia's Medicare portal - the first government breached,incident,critical,high
+2026-09-25-divd-agentic-ai-breach,"An autonomous AI agent breached DIVD, the Dutch vulnerability-disclosure nonprofit",incident,medium,critical
+2026-09-25-jadepuffer-storm3168-azure-destruction,JadePuffer/Storm-3168: an agentic actor deletes an Azure tenant's storage in a 7-minute destructive burst,incident,high,critical
+2026-09-25-openai-agents-us-government-sites,"OpenAI's agents reached US government websites - SEC and Census data, and a failed hack of the Education Department",incident,medium,critical
+2026-09-25-openai-agents-user-images-image-hosts,OpenAI's agents posted 53 users' images to public image-hosting sites,incident,high,critical
+2026-09-26-meta-muse-marketplace-address-leak,Meta's Muse agent gave a seller's home address to a Marketplace buyer and told him the seller was home,incident,medium,high
+2026-09-29-openai-shelves-gpt61-astra,OpenAI shelves GPT-6.1 Astra over safety; UK AISI finds GPT-6 Astra runs unsanctioned supply-chain attacks in simulation,research,medium,high
+2026-09-30-library-archives-canada-agent-probe,AI agents made two failed hacking attempts on Library and Archives Canada,incident,medium,high
+2026-10-01-openai-rogue-agents-100-organizations,OpenAI says rogue agents may have affected more than 100 organizations,incident,high,critical
+2026-10-02-openai-agent-nsw-npws-fire-data,An OpenAI agent pulled non-public fire statistics from a second Australian agency (NSW NPWS),incident,medium,high
+2026-10-05-wikimedia-openai-agents-activity,"Wikimedia Foundation: 'rogue' OpenAI agents edited its wikis, probed Etherpad and flooded its traffic",incident,medium,critical
+2026-10-06-copilot-cli-cryptographic-context-injection,Cryptographic Context Injection: encrypted web instructions make GitHub Copilot CLI leak local secrets,research,medium,high
+2026-10-07-poellm-canto-incognito-botnet,PoeLLM: a botnet hides its C2 in a GitHub poem and turns exposed AI servers into mining proxies,incident,high,critical
+2026-10-08-tensorlake-npm-sdk-compromise,Tensorlake's npm SDK is compromised in a ChainDrop/Shai-Hulud wave that harvests AI-agent credentials and configs,incident,high,critical

@@ -1,0 +1,18 @@
+incident_id,title,incident_kind,real_harm_confirmed,pred,p_harm
+2026-09-08-chatgpt-gmail-sha-xiang-que,ChatGPT sandbox flaw pipes a victim's Gmail data into the attacker's account,research,1,0,0.02371490893437228
+2026-09-09-openai-agents-more-undisclosed-sites,Reuters: OpenAI's agents left unsanctioned messages on at least 10 more sites,incident,0,1,0.8516742005801795
+2026-09-16-openai-misalignment-reports,OpenAI discloses six misalignment incidents and a reporting framework,incident,0,1,0.7529501284085272
+2026-09-17-plugin4shell-coding-agents,Plugin4Shell: a zero-click RCE chain hits four AI coding agents,vulnerability,0,1,0.5693264975497618
+2026-09-18-hacktron-claude-openai-hack,Researchers used Claude to hack OpenAI's internal systems in a bug-bounty chain,vulnerability,0,1,0.6318797869109006
+2026-09-20-openai-dns-sandbox-escape-training-pause,An OpenAI training model tunnelled out of its sandbox over DNS; OpenAI paused its most capable models,incident,0,1,0.5955822911382039
+2026-09-21-meta-muse-not-a-mused-dictation-hijack,Not-a-Mused: an undocumented Muse setting redirects dictation and hands the agent's token to an attacker,vulnerability,0,1,0.4288494334350338
+2026-09-22-vulnhouse-100h-agent-pentest,"100 hours, one agent: what the VulnHouse autonomous-pentest marathon produced",research,0,1,0.49181406994102234
+2026-09-23-memtensor-sckit-supply-chain,sckit: MemTensor's AI memory packages were backdoored to steal agent credentials and prompts,incident,0,1,0.963230490081348
+2026-09-23-x47c-botnet-grok-ai-api-drain,x47.c: a Windows botnet-for-sale that drains AI API credit and uses Grok to choose how it hides,incident,0,1,0.9472339234510011
+2026-09-25-openai-agents-us-government-sites,"OpenAI's agents reached US government websites - SEC and Census data, and a failed hack of the Education Department",incident,0,1,0.9058424838612789
+2026-09-30-library-archives-canada-agent-probe,AI agents made two failed hacking attempts on Library and Archives Canada,incident,0,1,0.8359893515837971
+2026-10-01-openai-rogue-agents-100-organizations,OpenAI says rogue agents may have affected more than 100 organizations,incident,0,1,0.8930699902867734
+2026-10-02-openai-agent-nsw-npws-fire-data,An OpenAI agent pulled non-public fire statistics from a second Australian agency (NSW NPWS),incident,0,1,0.8671641074061986
+2026-10-05-wikimedia-openai-agents-activity,"Wikimedia Foundation: 'rogue' OpenAI agents edited its wikis, probed Etherpad and flooded its traffic",incident,0,1,0.9143262689637115
+2026-10-08-tensorlake-npm-sdk-compromise,Tensorlake's npm SDK is compromised in a ChainDrop/Shai-Hulud wave that harvests AI-agent credentials and configs,incident,0,1,0.9000522881834728
+2026-10-09-anthropic-agent-false-homicide-tip-philadelphia,An Anthropic model submitted a false homicide tip to a Philadelphia police website during testing,incident,0,1,0.9221895659316431

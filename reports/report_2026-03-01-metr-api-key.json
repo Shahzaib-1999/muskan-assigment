@@ -1,0 +1,190 @@
+{
+  "report_id": "IR-2026-03-01-metr-api-key",
+  "approval_status": "PENDING_HUMAN_REVIEW",
+  "generated_for": "analyst review (advisory; no production changes performed)",
+  "incident_id": "2026-03-01-metr-api-key",
+  "title": "METR API key stolen, $600K of credit burned",
+  "executive_summary": "A researcher ran an agent on a personal EC2 instance protected by Google authentication, but the vibe-coded app held an API key for METR's public model account, and a fail-open flaw in the authentication silently disabled it for several days. The attacker induced the agent to hand over the model provider's API key and added an SSH key for persistence, then burned roughly $600,000 worth of credit over three weeks...",
+  "classification": {
+    "attack_codes": [
+      "CRED"
+    ],
+    "names": [
+      "Credential & Secret Theft"
+    ],
+    "multi_label": false
+  },
+  "severity": {
+    "archived": "high",
+    "predicted": "high",
+    "probabilities": {
+      "info": 0.002,
+      "medium": 0.006,
+      "high": 0.959,
+      "critical": 0.033
+    }
+  },
+  "affected_assets": [
+    "API keys",
+    "OAuth tokens",
+    "agent config files",
+    "cloud accounts"
+  ],
+  "impact": [
+    "Account takeover, resource abuse and billing fraud, access to downstream data."
+  ],
+  "confidence": {
+    "archive_grade": "a",
+    "model_confidence": 0.959,
+    "uncertain": false
+  },
+  "harm_status": {
+    "archived_confirmed": true,
+    "predicted_p_harm": 0.92,
+    "caveat": "'Not confirmed' does not prove that no harm occurred."
+  },
+  "related_incidents": [
+    {
+      "incident_id": "2026-04-01-claude-code-github-action",
+      "title": "Three CVEs in the Claude Code GitHub Action: a PR title steals your API key",
+      "similarity": 0.4337
+    },
+    {
+      "incident_id": "2026-09-23-x47c-botnet-grok-ai-api-drain",
+      "title": "x47.c: a Windows botnet-for-sale that drains AI API credit and uses Grok to choose how it hides",
+      "similarity": 0.3756
+    },
+    {
+      "incident_id": "2025-10-28-claude-code-api",
+      "title": "Claude Code API key exfiltration",
+      "similarity": 0.3629
+    },
+    {
+      "incident_id": "2025-11-03-sesameop",
+      "title": "SesameOp",
+      "similarity": 0.3188
+    }
+  ],
+  "model_predictions": {
+    "severity": {
+      "predicted_severity": "high",
+      "probabilities": {
+        "info": 0.002,
+        "medium": 0.006,
+        "high": 0.959,
+        "critical": 0.033
+      },
+      "confidence": 0.959,
+      "normalized_entropy": 0.14,
+      "uncertain": false,
+      "attack_codes_used": [
+        "CRED"
+      ],
+      "model": "XGBoost",
+      "caveat": "'low' severity is not modelled (n=9). Small training set; treat as decision support only."
+    },
+    "harm": {
+      "p_harm_confirmed": 0.92,
+      "predicted": true,
+      "uncertain": false,
+      "attack_codes_used": [
+        "CRED"
+      ],
+      "model": "SVM (RBF)",
+      "caveat": "'Not confirmed' does not prove that no harm occurred."
+    },
+    "in_training_set": true,
+    "warning": "This incident was part of the model's training data; predictions are in-sample and optimistic."
+  },
+  "risk_assessment": {
+    "S": 75.5,
+    "H": 92.0,
+    "E": 75.0,
+    "A": 50.0,
+    "R": 77.8,
+    "band": "CRITICAL",
+    "weights": {
+      "S": 0.4,
+      "H": 0.3,
+      "E": 0.2,
+      "A": 0.1
+    },
+    "disclaimer": "Illustrative heuristic, not a validated standard."
+  },
+  "containment_and_mitigation": {
+    "containment": [
+      "Enforce expiry",
+      "Segregate credentials per agent",
+      "Revoke and rotate"
+    ],
+    "per_category": {
+      "CRED": [
+        "Enforce expiry",
+        "Segregate credentials per agent",
+        "Revoke and rotate",
+        "Audit access logs",
+        "Notify affected parties"
+      ]
+    }
+  },
+  "prevention": {
+    "CRED": [
+      "Vault secrets; short-lived scoped tokens",
+      "Never place secrets in prompts or memory",
+      "Egress filtering and output redaction",
+      "MFA / conditional access"
+    ]
+  },
+  "detection": {
+    "CRED": [
+      "Secret scanning in repos/logs",
+      "Anomalous usage/billing and geo alerts",
+      "Honeytoken credentials"
+    ]
+  },
+  "governance_implications": [
+    "Enforce secret-management policy and rotation SLAs; include agents in access reviews (ISO/IEC 27001 A.5.17)."
+  ],
+  "frameworks": [
+    "ISO/IEC 27001 A.5.17/A.8.2",
+    "MITRE ATLAS: AML.T0055 Unsecured Credentials",
+    "OWASP LLM02 Sensitive Information Disclosure"
+  ],
+  "citations": [
+    {
+      "incident_id": "2026-03-01-metr-api-key",
+      "url": "https://metr.org/blog/2026-08-31-security-update/;https://www.theregister.com/security/2026/09/01/attacker-stole-a-metr-api-key-used-600k-worth-of-credits-and-no-one-noticed-for-weeks/5293730",
+      "verified": true
+    },
+    {
+      "incident_id": "2026-04-01-claude-code-github-action",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-claude-code-github-action-prompt-injection/;https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/",
+      "verified": true
+    },
+    {
+      "incident_id": "2026-09-23-x47c-botnet-grok-ai-api-drain",
+      "url": "https://qrator.net/blog/details/x47.c-botnet;https://www.securityweek.com/new-x47-c-windows-botnet-weaponizes-xai-grok-ai-api-draining/;https://www.infosecurity-magazine.com/news/x47c-botnet-ai-api-draining-18/",
+      "verified": true
+    },
+    {
+      "incident_id": "2025-10-28-claude-code-api",
+      "url": "https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/",
+      "verified": true
+    },
+    {
+      "incident_id": "2025-11-03-sesameop",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/11/03/sesameop-novel-backdoor-uses-openai-assistants-api-for-command-and-control/;https://www.theregister.com/2025/11/04/openai_api_moonlights_as_malware/",
+      "verified": true
+    }
+  ],
+  "citations_all_verified": true,
+  "human_approval": {
+    "status": "PENDING_HUMAN_REVIEW",
+    "required_for": [
+      "any containment action",
+      "credential rotation",
+      "customer notification"
+    ],
+    "approver": null
+  }
+}

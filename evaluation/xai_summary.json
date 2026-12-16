@@ -1,0 +1,445 @@
+{
+  "severity_shap_top": [
+    [
+      "incident_kind_policy",
+      0.762151300907135
+    ],
+    [
+      "incident_kind_incident",
+      0.39238086342811584
+    ],
+    [
+      "incident_kind_report",
+      0.298814058303833
+    ],
+    [
+      "atk_GOV",
+      0.19940832257270813
+    ],
+    [
+      "atk_OTHER",
+      0.19656486809253693
+    ],
+    [
+      "credential",
+      0.17423102259635925
+    ],
+    [
+      "js",
+      0.14634259045124054
+    ],
+    [
+      "incident_kind_research",
+      0.12979251146316528
+    ],
+    [
+      "claude code",
+      0.10400614142417908
+    ],
+    [
+      "agent",
+      0.09653276950120926
+    ],
+    [
+      "atk_WEAPON",
+      0.09069207310676575
+    ],
+    [
+      "deletes",
+      0.08933108299970627
+    ]
+  ],
+  "severity_local_example": {
+    "incident_id": "2026-09-09-openai-agents-more-undisclosed-sites",
+    "title": "Reuters: OpenAI's agents left unsanctioned messages on at least 10 more sites",
+    "predicted": "critical",
+    "actual": "medium",
+    "top_contrib": [
+      [
+        "incident_kind_incident",
+        0.7907060384750366
+      ],
+      [
+        "credential",
+        0.537287712097168
+      ],
+      [
+        "n_attack_labels",
+        0.42344745993614197
+      ],
+      [
+        "unauthenticated",
+        0.3722435534000397
+      ],
+      [
+        "database",
+        0.34839531779289246
+      ],
+      [
+        "claude code",
+        0.32230913639068604
+      ]
+    ]
+  },
+  "harm_shap_top": [
+    [
+      "incident_kind_incident",
+      0.91224604845047
+    ],
+    [
+      "incident_kind_policy",
+      0.6460763812065125
+    ],
+    [
+      "used",
+      0.568672239780426
+    ],
+    [
+      "disclosure",
+      0.5643029808998108
+    ],
+    [
+      "exploited",
+      0.4229232668876648
+    ],
+    [
+      "atk_CRED",
+      0.32743942737579346
+    ],
+    [
+      "atk_IPI",
+      0.30578646063804626
+    ],
+    [
+      "cloud",
+      0.26926189661026
+    ],
+    [
+      "code",
+      0.2561897337436676
+    ],
+    [
+      "user",
+      0.24532803893089294
+    ],
+    [
+      "ai",
+      0.23279303312301636
+    ],
+    [
+      "disclosed",
+      0.22145579755306244
+    ]
+  ],
+  "harm_local_example": {
+    "incident_id": "2026-09-14-spain-aepd-agent-breach",
+    "p_harm": 0.9981634020805359,
+    "actual": 1,
+    "top_contrib": [
+      [
+        "incident_kind_incident",
+        0.9435827732086182
+      ],
+      [
+        "incident_kind_policy",
+        -0.6614174246788025
+      ],
+      [
+        "used",
+        0.6117104887962341
+      ],
+      [
+        "disclosure",
+        -0.5771922469139099
+      ],
+      [
+        "atk_CRED",
+        0.45760029554367065
+      ],
+      [
+        "ai",
+        0.4420858919620514
+      ]
+    ]
+  },
+  "lime_harm": {
+    "incident_id": "2026-09-14-spain-aepd-agent-breach",
+    "weights": [
+      [
+        "exploited",
+        0.0057
+      ],
+      [
+        "risk",
+        -0.0053
+      ],
+      [
+        "personal",
+        -0.0041
+      ],
+      [
+        "used",
+        0.004
+      ],
+      [
+        "incidents",
+        0.0028
+      ],
+      [
+        "real",
+        0.0026
+      ],
+      [
+        "modified",
+        0.0026
+      ],
+      [
+        "attacks",
+        0.0024
+      ],
+      [
+        "investigation",
+        0.002
+      ],
+      [
+        "data",
+        0.002
+      ]
+    ]
+  },
+  "uncertainty": {
+    "brier": 0.1570261707860396,
+    "error_by_confidence": {
+      "most uncertain": 0.296,
+      "middle": 0.192,
+      "most confident": 0.115
+    },
+    "most_uncertain": [
+      {
+        "incident_id": "2026-09-22-vulnhouse-100h-agent-pentest",
+        "p": 0.492,
+        "real_harm_confirmed": 0
+      },
+      {
+        "incident_id": "2026-09-25-openai-agents-user-images-image-hosts",
+        "p": 0.475,
+        "real_harm_confirmed": 1
+      },
+      {
+        "incident_id": "2026-09-17-plugin4shell-coding-agents",
+        "p": 0.569,
+        "real_harm_confirmed": 0
+      },
+      {
+        "incident_id": "2026-09-21-meta-muse-not-a-mused-dictation-hijack",
+        "p": 0.429,
+        "real_harm_confirmed": 0
+      },
+      {
+        "incident_id": "2026-09-20-openai-dns-sandbox-escape-training-pause",
+        "p": 0.596,
+        "real_harm_confirmed": 0
+      }
+    ]
+  },
+  "error_analysis": {
+    "n_errors": 16,
+    "by_kind": {
+      "incident": 13,
+      "vulnerability": 2,
+      "research": 1
+    },
+    "by_primary_attack": {
+      "EVAL": 9,
+      "SUPPLY": 3,
+      "WEAPON": 2,
+      "EXFIL": 1,
+      "ROGUE": 1
+    },
+    "false_negatives": 2,
+    "false_positives": 14,
+    "examples": [
+      {
+        "incident_id": "2026-09-08-chatgpt-gmail-sha-xiang-que",
+        "title": "ChatGPT sandbox flaw pipes a victim's Gmail data into the attacker's account",
+        "real_harm_confirmed": 1,
+        "p": 0.024
+      },
+      {
+        "incident_id": "2026-09-09-openai-agents-more-undisclosed-sites",
+        "title": "Reuters: OpenAI's agents left unsanctioned messages on at least 10 more sites",
+        "real_harm_confirmed": 0,
+        "p": 0.852
+      },
+      {
+        "incident_id": "2026-09-16-openai-misalignment-reports",
+        "title": "OpenAI discloses six misalignment incidents and a reporting framework",
+        "real_harm_confirmed": 0,
+        "p": 0.753
+      },
+      {
+        "incident_id": "2026-09-17-plugin4shell-coding-agents",
+        "title": "Plugin4Shell: a zero-click RCE chain hits four AI coding agents",
+        "real_harm_confirmed": 0,
+        "p": 0.569
+      },
+      {
+        "incident_id": "2026-09-18-hacktron-claude-openai-hack",
+        "title": "Researchers used Claude to hack OpenAI's internal systems in a bug-bounty chain",
+        "real_harm_confirmed": 0,
+        "p": 0.632
+      },
+      {
+        "incident_id": "2026-09-20-openai-dns-sandbox-escape-training-pause",
+        "title": "An OpenAI training model tunnelled out of its sandbox over DNS; OpenAI paused its most capable models",
+        "real_harm_confirmed": 0,
+        "p": 0.596
+      }
+    ]
+  },
+  "risk": {
+    "spearman_risk_vs_severity_rank": 0.884123525944876,
+    "band_counts": {
+      "MEDIUM": 111,
+      "HIGH": 98,
+      "LOW": 96,
+      "CRITICAL": 90
+    },
+    "one_at_a_time": [
+      {
+        "weight": "S",
+        "delta": -0.1,
+        "spearman": 0.997921643992453,
+        "top40_overlap": 0.9,
+        "band_changes": 0.06329113924050633
+      },
+      {
+        "weight": "S",
+        "delta": 0.1,
+        "spearman": 0.9975431238426806,
+        "top40_overlap": 0.95,
+        "band_changes": 0.06582278481012659
+      },
+      {
+        "weight": "H",
+        "delta": -0.1,
+        "spearman": 0.990550626096472,
+        "top40_overlap": 0.95,
+        "band_changes": 0.13164556962025317
+      },
+      {
+        "weight": "H",
+        "delta": 0.1,
+        "spearman": 0.9964574096682303,
+        "top40_overlap": 0.95,
+        "band_changes": 0.10126582278481013
+      },
+      {
+        "weight": "E",
+        "delta": -0.1,
+        "spearman": 0.9966493957112734,
+        "top40_overlap": 0.925,
+        "band_changes": 0.08354430379746836
+      },
+      {
+        "weight": "E",
+        "delta": 0.1,
+        "spearman": 0.9962889837785425,
+        "top40_overlap": 0.925,
+        "band_changes": 0.07848101265822785
+      },
+      {
+        "weight": "A",
+        "delta": -0.1,
+        "spearman": 0.9929311751454013,
+        "top40_overlap": 0.95,
+        "band_changes": 0.10379746835443038
+      },
+      {
+        "weight": "A",
+        "delta": 0.1,
+        "spearman": 0.9948033311330877,
+        "top40_overlap": 0.875,
+        "band_changes": 0.1240506329113924
+      }
+    ],
+    "monte_carlo": {
+      "n": 1000,
+      "spearman_mean": 0.9865357062886139,
+      "spearman_p5": 0.9609383950667767,
+      "top40_overlap_mean": 0.8757749999999999,
+      "top40_overlap_p5": 0.65
+    },
+    "threshold_shift": [
+      {
+        "shift": -5,
+        "share_changing_band": 0.26582278481012656
+      },
+      {
+        "shift": 5,
+        "share_changing_band": 0.16455696202531644
+      }
+    ]
+  },
+  "risk_formula": {
+    "weights": {
+      "S": 0.4,
+      "H": 0.3,
+      "E": 0.2,
+      "A": 0.1
+    },
+    "thresholds": [
+      [
+        75,
+        "CRITICAL"
+      ],
+      [
+        55,
+        "HIGH"
+      ],
+      [
+        35,
+        "MEDIUM"
+      ],
+      [
+        0,
+        "LOW"
+      ]
+    ],
+    "severity_map": {
+      "info": 5,
+      "low": 25,
+      "medium": 50,
+      "high": 75,
+      "critical": 100
+    },
+    "exposure": {
+      "SUPPLY": 85,
+      "INFRA": 80,
+      "EXFIL": 80,
+      "CRED": 75,
+      "MCP": 70,
+      "IPI": 70,
+      "WEAPON": 60,
+      "ROGUE": 60,
+      "SANDBOX": 55,
+      "OTHER": 40,
+      "EVAL": 30,
+      "GOV": 20
+    },
+    "autonomy": {
+      "ROGUE": 90,
+      "MCP": 70,
+      "IPI": 65,
+      "SANDBOX": 60,
+      "EXFIL": 55,
+      "SUPPLY": 45,
+      "CRED": 40,
+      "WEAPON": 40,
+      "INFRA": 35,
+      "EVAL": 30,
+      "OTHER": 25,
+      "GOV": 10
+    }
+  }
+}

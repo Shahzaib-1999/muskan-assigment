@@ -1,0 +1,596 @@
+{
+  "avg_tokens": 106.44303797468355,
+  "avg_lemmas": 49.28860759493671,
+  "non_ascii_text_share": 0.5012658227848101,
+  "multilingual_note": "Supplied CSV is English; multilingual archive file not supplied, so multilingual exploration is limited to checking non-ASCII share. MiniLM-multilingual would be the extension.",
+  "top_keywords_per_category": {
+    "MCP": [
+      "mcp",
+      "server",
+      "mcp server",
+      "malicious",
+      "tool",
+      "cvss",
+      "code",
+      "command"
+    ],
+    "IPI": [
+      "instruction",
+      "injection",
+      "prompt",
+      "url",
+      "prompt injection",
+      "datum",
+      "user",
+      "copilot"
+    ],
+    "ROGUE": [
+      "delete",
+      "code",
+      "user",
+      "file",
+      "wipe",
+      "ask",
+      "command",
+      "company"
+    ],
+    "CRED": [
+      "token",
+      "key",
+      "api",
+      "code",
+      "github",
+      "account",
+      "credential",
+      "api key"
+    ],
+    "EXFIL": [
+      "datum",
+      "user",
+      "url",
+      "image",
+      "exfiltrate",
+      "prompt",
+      "security",
+      "instruction"
+    ],
+    "WEAPON": [
+      "attack",
+      "campaign",
+      "intrusion",
+      "actor",
+      "llm",
+      "claude",
+      "malware",
+      "drive"
+    ],
+    "SUPPLY": [
+      "github",
+      "malicious",
+      "code",
+      "npm",
+      "package",
+      "credential",
+      "repository",
+      "steal"
+    ],
+    "INFRA": [
+      "cvss",
+      "unauthenticated",
+      "wild",
+      "key",
+      "expose",
+      "instance",
+      "rce",
+      "mcp"
+    ],
+    "SANDBOX": [
+      "command",
+      "sandbox",
+      "cli",
+      "code",
+      "fix",
+      "cursor",
+      "run",
+      "prompt"
+    ],
+    "GOV": [
+      "openai",
+      "frontier",
+      "risk",
+      "capability",
+      "anthropic",
+      "safety",
+      "open",
+      "publish"
+    ],
+    "EVAL": [
+      "openai",
+      "disclose",
+      "evaluation",
+      "face",
+      "hugging",
+      "hugging face",
+      "incident",
+      "activity"
+    ],
+    "OTHER": [
+      "voice",
+      "clawdbot",
+      "conversation",
+      "clone",
+      "deepfake voice",
+      "deepfake",
+      "openclaw",
+      "index"
+    ]
+  },
+  "top_entities": {
+    "ORG": [
+      [
+        "MCP",
+        54
+      ],
+      [
+        "OpenAI",
+        51
+      ],
+      [
+        "API",
+        44
+      ],
+      [
+        "Microsoft",
+        32
+      ],
+      [
+        "GitHub",
+        23
+      ],
+      [
+        "Google",
+        20
+      ],
+      [
+        "LLM",
+        19
+      ],
+      [
+        "Hugging Face",
+        15
+      ],
+      [
+        "SSH",
+        13
+      ],
+      [
+        "CLI",
+        11
+      ]
+    ],
+    "GPE": [
+      [
+        "Cursor",
+        30
+      ],
+      [
+        "OpenAI",
+        17
+      ],
+      [
+        "China",
+        15
+      ],
+      [
+        "Gemini",
+        9
+      ],
+      [
+        "Hermes",
+        9
+      ],
+      [
+        "Australia",
+        8
+      ],
+      [
+        "Russia",
+        5
+      ],
+      [
+        "Anthropic",
+        5
+      ],
+      [
+        "North Korea",
+        4
+      ],
+      [
+        "Langflow",
+        4
+      ]
+    ],
+    "PERSON": [
+      [
+        "OpenAI",
+        33
+      ],
+      [
+        "Claude",
+        17
+      ],
+      [
+        "Grok",
+        11
+      ],
+      [
+        "Claude Code",
+        10
+      ],
+      [
+        "Kiro",
+        8
+      ],
+      [
+        "Gmail",
+        6
+      ],
+      [
+        "Docker",
+        6
+      ],
+      [
+        "Zenity Labs",
+        5
+      ],
+      [
+        "Gemini CLI",
+        5
+      ],
+      [
+        "Atlas",
+        4
+      ]
+    ],
+    "NORP": [
+      [
+        "Chinese",
+        5
+      ],
+      [
+        "Windows",
+        5
+      ],
+      [
+        "German",
+        5
+      ],
+      [
+        "Australian",
+        5
+      ],
+      [
+        "Mexican",
+        3
+      ],
+      [
+        "Canadian",
+        3
+      ],
+      [
+        "GPT-5.2",
+        2
+      ],
+      [
+        "Russian",
+        2
+      ],
+      [
+        "Brazilian",
+        2
+      ],
+      [
+        "South Korean",
+        2
+      ]
+    ],
+    "PRODUCT": [
+      [
+        "GitHub",
+        15
+      ],
+      [
+        "OpenClaw",
+        7
+      ],
+      [
+        "DeepSeek",
+        5
+      ],
+      [
+        "CRM",
+        3
+      ],
+      [
+        "Telegram",
+        2
+      ],
+      [
+        "Claude Code",
+        2
+      ],
+      [
+        "Origin",
+        2
+      ],
+      [
+        "VS Code",
+        2
+      ],
+      [
+        "JavaScript",
+        2
+      ],
+      [
+        "DeepSeek/Qwen",
+        1
+      ]
+    ],
+    "CVE": [
+      [
+        "CVE-2026-42271",
+        3
+      ],
+      [
+        "CVE-2026-50549",
+        3
+      ],
+      [
+        "CVE-2026-59822",
+        3
+      ],
+      [
+        "CVE-2025-59536",
+        2
+      ],
+      [
+        "CVE-2026-21852",
+        2
+      ],
+      [
+        "CVE-2026-25253",
+        2
+      ],
+      [
+        "CVE-2026-48710",
+        2
+      ],
+      [
+        "CVE-2026-77521",
+        2
+      ],
+      [
+        "CVE-2026-82533",
+        2
+      ],
+      [
+        "CVE-2026-90970",
+        2
+      ]
+    ]
+  },
+  "summary_compression": 0.6476387117397536,
+  "lda_topics": {
+    "T0": [
+      "code",
+      "claude",
+      "github",
+      "credential",
+      "repository",
+      "steal",
+      "token",
+      "malicious",
+      "run",
+      "npm"
+    ],
+    "T1": [
+      "user",
+      "command",
+      "fix",
+      "prompt",
+      "injection",
+      "run",
+      "trust",
+      "cvss",
+      "instruction",
+      "flaw"
+    ],
+    "T2": [
+      "attack",
+      "actor",
+      "human",
+      "high",
+      "capability",
+      "safety",
+      "risk",
+      "llm",
+      "call",
+      "malware"
+    ],
+    "T3": [
+      "openai",
+      "incident",
+      "report",
+      "face",
+      "activity",
+      "system",
+      "disclose",
+      "hugging",
+      "evaluation",
+      "anthropic"
+    ],
+    "T4": [
+      "mcp",
+      "datum",
+      "content",
+      "user",
+      "server",
+      "tool",
+      "malicious",
+      "instruction",
+      "private",
+      "conversation"
+    ],
+    "T5": [
+      "key",
+      "flaw",
+      "mcp",
+      "exploit",
+      "unauthenticated",
+      "code",
+      "litellm",
+      "endpoint",
+      "privilege",
+      "default"
+    ],
+    "T6": [
+      "frontier",
+      "public",
+      "state",
+      "credential",
+      "datum",
+      "anthropic",
+      "site",
+      "ask",
+      "company",
+      "group"
+    ],
+    "T7": [
+      "security",
+      "tool",
+      "account",
+      "day",
+      "open",
+      "server",
+      "source",
+      "code",
+      "include",
+      "face"
+    ]
+  },
+  "lda_perplexity": 718.3409376254056,
+  "embedding_backend": "LSA (TF-IDF + SVD-100) offline stand-in, NOT a transformer",
+  "silhouette_by_k": {
+    "4": 0.018737399911734606,
+    "5": 0.020756529729638193,
+    "6": 0.022077070120936054,
+    "7": 0.02153118042912394,
+    "8": 0.024572841304503643,
+    "9": 0.02502092242563007,
+    "10": 0.02764202870008734,
+    "11": 0.028050258357271228,
+    "12": 0.029909109243634758
+  },
+  "kmeans_k": 12,
+  "kmeans_silhouette": 0.029909109243634758,
+  "hdbscan_clusters": 2,
+  "hdbscan_noise_share": 0.8683544303797468,
+  "kmeans_vs_hdbscan_ARI": 0.023390986547089983,
+  "most_similar_pairs": [
+    {
+      "a": "2025-06-01-anthropic-gtg-ji-lu-shen",
+      "b": "2025-05-01-anthropic-gtg-ji-lu-huo",
+      "sim": 0.9498058646202797,
+      "title_a": "Anthropic logs the precursor to GTG-1002",
+      "title_b": "Anthropic logs the start of GTG-2002 activity"
+    },
+    {
+      "a": "2025-04-01-deepseek-han-guo-jia",
+      "b": "2025-01-30-garante-deepseek-yi-li-feng",
+      "sim": 0.9256193602790462,
+      "title_a": "DeepSeek pulled from app stores in South Korea",
+      "title_b": "Italy's Garante blocks DeepSeek"
+    },
+    {
+      "a": "2026-01-12-claude-cowork-dai-zhe-zhi",
+      "b": "2025-10-30-anthropic-claude-que-ren-cun",
+      "sim": 0.9195823017124112,
+      "title_a": "Claude Cowork ships with known vulnerabilities",
+      "title_b": "Anthropic confirms a prompt-injection flaw in Claude"
+    },
+    {
+      "a": "2025-02-27-storm-wei-ruan-qi-su",
+      "b": "2024-12-01-storm-azure-llmjacking",
+      "sim": 0.9141347245789526,
+      "title_a": "Microsoft sues Storm-2139 and names the defendants",
+      "title_b": "Storm-2139 Azure OpenAI LLMjacking"
+    },
+    {
+      "a": "2026-01-07-lethal-trifecta-four-tools",
+      "b": "2025-06-16-simon-willison-ti-chu-zhi",
+      "sim": 0.8986469311858648,
+      "title_a": "Four productivity tools hit the lethal trifecta in nine days",
+      "title_b": "Simon Willison names the \"lethal trifecta\""
+    },
+    {
+      "a": "2026-09-03-yu-yin-ke-long-mao",
+      "b": "2025-01-20-hk-voice-clone-usdt-fraud",
+      "sim": 0.8974707058190627,
+      "title_a": "Japan: AI voice clone impersonates a CEO, ¥4.5bn lost",
+      "title_b": "Hong Kong AI voice-clone crypto fraud"
+    }
+  ],
+  "example_retrieval": {
+    "agent leaks API keys after prompt injection from a web page": [
+      {
+        "incident_id": "2025-09-30-gemini-trifecta",
+        "title": "Gemini \"Trifecta\"",
+        "score": 0.5440084002164598
+      },
+      {
+        "incident_id": "2026-04-07-grafanaghost-jian-jie-ti-shi",
+        "title": "GrafanaGhost indirect prompt injection",
+        "score": 0.5280430311557063
+      },
+      {
+        "incident_id": "2025-07-01-roguepilot",
+        "title": "RoguePilot",
+        "score": 0.479248694284459
+      }
+    ],
+    "malicious npm package steals credentials from developers": [
+      {
+        "incident_id": "2025-09-25-postmark-mcp-npm",
+        "title": "postmark-mcp malicious npm package",
+        "score": 0.6389399270187991
+      },
+      {
+        "incident_id": "2026-03-30-axios-npm-compromised",
+        "title": "Axios npm package compromised",
+        "score": 0.565990946254865
+      },
+      {
+        "incident_id": "2026-09-23-memtensor-sckit-supply-chain",
+        "title": "sckit: MemTensor's AI memory packages were backdoored to steal agent credentials and prompts",
+        "score": 0.4798485717091356
+      }
+    ],
+    "MCP server tool poisoning": [
+      {
+        "incident_id": "2025-04-01-mcp-tpa-gong-ju-tou",
+        "title": "First systematic disclosure of MCP tool-poisoning attacks",
+        "score": 0.8520983587682909
+      },
+      {
+        "incident_id": "2025-04-01-gpt-mcp-jing-gong-ju",
+        "title": "GPT-4.1 jailbroken through a poisoned MCP tool",
+        "score": 0.6277713562740705
+      },
+      {
+        "incident_id": "2026-03-10-azure-mcp-server-ssrf",
+        "title": "Azure MCP Server SSRF privilege escalation (CVE-2026-26118)",
+        "score": 0.5615968760442893
+      }
+    ]
+  }
+}

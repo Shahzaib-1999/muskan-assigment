@@ -1,0 +1,7 @@
+incident_id,title,codes,archived_severity,predicted_severity,R,band,citations_verified,in_training_set
+2025-09-25-postmark-mcp-npm,postmark-mcp malicious npm package,"MCP,SUPPLY",high,high,83.0,CRITICAL,True,True
+2025-06-11-echoleak,EchoLeak (CVE-2025-32711),"IPI,EXFIL",high,high,56.9,HIGH,True,True
+2025-07-18-replit-agent-deletes-prod-db,Replit Agent deletes a production database,ROGUE,critical,critical,88.8,CRITICAL,True,True
+2026-03-01-metr-api-key,"METR API key stolen, $600K of credit burned",CRED,high,high,77.8,CRITICAL,True,True
+2026-07-22-sharedroot-claude-cowork-linux,SharedRoot: Claude Cowork escapes a Linux VM onto the macOS host,SANDBOX,high,high,48.1,MEDIUM,True,True
+NEW (synthetic),Coding agent exfiltrates AWS keys after reading poisoned README,"MCP,SUPPLY",,critical,82.7,CRITICAL,True,False

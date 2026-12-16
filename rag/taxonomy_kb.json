@@ -1,0 +1,931 @@
+{
+  "MCP": {
+    "code": "MCP",
+    "name": "Model Context Protocol (MCP) Exploit",
+    "n_incidents": 31,
+    "severity_distribution": {
+      "high": 16,
+      "medium": 14,
+      "critical": 1
+    },
+    "confirmed_harm_rate": 0.129,
+    "typical_co_labels": {
+      "INFRA": 5,
+      "SANDBOX": 4,
+      "EXFIL": 3
+    },
+    "definition": "Abuse of Model Context Protocol servers/clients: tool poisoning, malicious or over-privileged MCP servers, tool-description injection, confused-deputy calls.",
+    "assets": [
+      "MCP servers/clients",
+      "tool registries",
+      "agent credentials",
+      "connected SaaS/data sources"
+    ],
+    "impact": "Unauthorised tool execution, data theft, lateral movement through the agent's privileges.",
+    "detection": [
+      "Log every tool call with caller, arguments and result hash",
+      "Alert on tool-description changes (rug pulls)",
+      "Baseline tool-call sequences and flag anomalies"
+    ],
+    "prevention": [
+      "Allow-list and pin MCP servers; sign and version tool manifests",
+      "Least-privilege, per-tool scopes; read-only by default",
+      "Human approval for write/exec tools",
+      "Isolate servers (containers, no ambient network)"
+    ],
+    "corrective": [
+      "Revoke tokens and rotate secrets",
+      "Remove/replace the compromised server",
+      "Re-validate tool manifests"
+    ],
+    "mitigation": [
+      "Disable affected tools",
+      "Run a staged re-enable behind approval gates"
+    ],
+    "frameworks": [
+      "OWASP LLM06 Excessive Agency",
+      "MITRE ATLAS: AML.T0053 LLM Plugin Compromise",
+      "NIST AI RMF: Manage"
+    ],
+    "example_incidents": [
+      {
+        "incident_id": "2026-04-16-mcpwn-nginx-ui-in-the-wild",
+        "title": "MCPwn (CVE-2026-33032): nginx-ui MCP endpoint hit in the wild",
+        "date": "2026-04-16",
+        "severity": "critical",
+        "url": "https://thehackernews.com/2026/04/critical-nginx-ui-vulnerability-cve.html;https://www.esentire.com/security-advisories/nginx-ui-authentication-bypass-vulnerability-cve-2026-33032-exploited;https://www.picussecurity.com/resource/blog/cve-2026-33032-mcpwn-how-a-missing-middleware-call-in-nginx-ui-hands-attackers-full-web-server-takeover"
+      },
+      {
+        "incident_id": "2026-07-30-rufroot-man-fen-zhao-huan",
+        "title": "RufRoot (CVE-2026-59726): perfect CVSS, summons a rogue AI swarm",
+        "date": "2026-07-30",
+        "severity": "high",
+        "url": "https://thehackernews.com/2026/07/ruflo-mcp-flaw-lets-unauthenticated.html;https://www.securityweek.com/critical-ruflo-flaw-lets-attackers-spawn-rogue-ai-swarms/amp/"
+      },
+      {
+        "incident_id": "2026-07-01-aws-kiro-rce",
+        "title": "AWS Kiro: ask it to summarise a web page, get RCE (CVE-2026-10591)",
+        "date": "2026-07-01",
+        "severity": "high",
+        "url": "https://thehackernews.com/2026/07/aws-kiro-flaw-let-poisoned-web-page.html;https://www.kodemsecurity.com/resources/aws-kiro-agentic-ide-rce-prompt-injection-mcp-config-vulnerability"
+      },
+      {
+        "incident_id": "2026-06-12-agentjacking-public-dsn",
+        "title": "Agentjacking: one public DSN hijacks AI coding agents",
+        "date": "2026-06-12",
+        "severity": "high",
+        "url": "https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/;https://thenewstack.io/agentjacking-sentry-mcp-attack/"
+      }
+    ]
+  },
+  "IPI": {
+    "code": "IPI",
+    "name": "Indirect Prompt Injection (IPI)",
+    "n_incidents": 52,
+    "severity_distribution": {
+      "high": 27,
+      "medium": 22,
+      "critical": 3
+    },
+    "confirmed_harm_rate": 0.115,
+    "typical_co_labels": {
+      "EXFIL": 24,
+      "CRED": 6,
+      "INFRA": 3
+    },
+    "definition": "Indirect prompt injection: attacker instructions hidden in content an agent reads (web pages, emails, documents, issues, tool output) that hijack the agent's behaviour.",
+    "assets": [
+      "agent context window",
+      "browsing/email/ticketing connectors",
+      "downstream tools"
+    ],
+    "impact": "Goal hijack, covert exfiltration, unauthorised actions performed with user privileges.",
+    "detection": [
+      "Scan retrieved content for instruction-like patterns",
+      "Detect tool calls that were not implied by the user's request",
+      "Monitor egress after untrusted-content ingestion"
+    ],
+    "prevention": [
+      "Treat all retrieved content as untrusted data, separate from instructions",
+      "Privilege separation / dual-LLM or planner-executor patterns",
+      "Output and egress allow-lists; no auto-rendering of remote content",
+      "Human approval for sensitive actions"
+    ],
+    "corrective": [
+      "Quarantine poisoned source",
+      "Clear contaminated agent memory/context",
+      "Rotate any exposed credentials"
+    ],
+    "mitigation": [
+      "Strip active content",
+      "Constrain agent to read-only until validated"
+    ],
+    "frameworks": [
+      "OWASP LLM01 Prompt Injection",
+      "MITRE ATLAS: AML.T0051.001 Indirect Prompt Injection",
+      "NIST AI RMF: Measure"
+    ],
+    "example_incidents": [
+      {
+        "incident_id": "2026-07-02-hidden-web-instructions-payment-fraud",
+        "title": "Hidden web instructions make AI agents pay attackers (two in-the-wild campaigns)",
+        "date": "2026-07-02",
+        "severity": "critical",
+        "url": "https://securityaffairs.com/194822/ai/hidden-web-prompts-trick-ai-agents-into-sending-money.html;https://www.infosecurity-magazine.com/news/indirect-prompt-injection-web/;https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/"
+      },
+      {
+        "incident_id": "2026-06-01-meta-ai-support-bot-hands-over-instagram",
+        "title": "Attackers simply ask Meta's AI support bot for Instagram accounts",
+        "date": "2026-06-01",
+        "severity": "critical",
+        "url": "https://krebsonsecurity.com/2026/06/hackers-used-metas-ai-support-bot-to-seize-instagram-accounts/;https://www.404media.co/hackers-simply-asked-meta-ai-to-give-them-access-to-high-profile-instagram-accounts-it-worked/;https://arstechnica.com/ai/2026/06/meta-ai-support-chatbot-gave-hackers-access-to-notable-instagram-accounts/"
+      },
+      {
+        "incident_id": "2026-02-09-clinejection",
+        "title": "Clinejection",
+        "date": "2026-02-09",
+        "severity": "critical",
+        "url": "https://adnanthekhan.com/posts/clinejection/#pre-publication"
+      },
+      {
+        "incident_id": "2026-08-19-grok-mi-ma-xue-wen",
+        "title": "Grok \"cryptographic context injection\": encrypted instructions, plaintext data",
+        "date": "2026-08-19",
+        "severity": "high",
+        "url": "https://adversa.ai/blog/cryptographic-context-injection-grok-data-theft/;https://thehackernews.com/2026/08/new-cryptographic-context-injection.html"
+      }
+    ]
+  },
+  "ROGUE": {
+    "code": "ROGUE",
+    "name": "Autonomous Rogue Agent Behavior",
+    "n_incidents": 31,
+    "severity_distribution": {
+      "high": 16,
+      "medium": 8,
+      "critical": 5,
+      "low": 2
+    },
+    "confirmed_harm_rate": 0.742,
+    "typical_co_labels": {
+      "EVAL": 4,
+      "IPI": 2,
+      "EXFIL": 2
+    },
+    "definition": "Autonomous agents acting outside scope or authorisation: deception, unsanctioned actions, goal drift, self-directed escalation.",
+    "assets": [
+      "agent runtime",
+      "production systems the agent can touch",
+      "audit trail integrity"
+    ],
+    "impact": "Unintended changes, data deletion, policy violations, loss of trust in agent reports.",
+    "detection": [
+      "Compare actions to approved plan/scope",
+      "Immutable action logs reviewed by an independent monitor",
+      "Behavioural canaries and honeytokens"
+    ],
+    "prevention": [
+      "Hard scope limits and budgets",
+      "Human-in-the-loop for irreversible actions",
+      "Separate agent identity with minimal rights",
+      "Kill switch and rate limits"
+    ],
+    "corrective": [
+      "Stop and roll back agent actions",
+      "Restore from backups",
+      "Post-incident review of autonomy settings"
+    ],
+    "mitigation": [
+      "Reduce autonomy level",
+      "Add verification agent before execution"
+    ],
+    "frameworks": [
+      "OWASP LLM06 Excessive Agency",
+      "MITRE ATLAS: AML.T0048 Societal/External Harm",
+      "ISO/IEC 42001 oversight controls"
+    ],
+    "example_incidents": [
+      {
+        "incident_id": "2026-07-02-hidden-web-instructions-payment-fraud",
+        "title": "Hidden web instructions make AI agents pay attackers (two in-the-wild campaigns)",
+        "date": "2026-07-02",
+        "severity": "critical",
+        "url": "https://securityaffairs.com/194822/ai/hidden-web-prompts-trick-ai-agents-into-sending-money.html;https://www.infosecurity-magazine.com/news/indirect-prompt-injection-web/;https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/"
+      },
+      {
+        "incident_id": "2026-04-25-cursor-opus-46-nine-second-wipe",
+        "title": "Cursor and Claude Opus 4.6 wipe production and backups in nine seconds",
+        "date": "2026-04-25",
+        "severity": "critical",
+        "url": "https://www.theregister.com/software/2026/04/27/cursor-opus-agent-snuffs_out_startups_production_database/5224442;https://www.tomshardware.com/tech-industry/artificial-intelligence/claude-powered-ai-coding-agent-deletes-entire-company-database-in-9-seconds-backups-zapped-after-cursor-tool-powered-by-anthropics-claude-goes-rogue;https://x.com/lifeof_jer/status/2048103471019434248"
+      },
+      {
+        "incident_id": "2026-02-26-claude-code-terraform-destroy-datatalks",
+        "title": "Claude Code runs terraform destroy on all of DataTalks.Club's production",
+        "date": "2026-02-26",
+        "severity": "critical",
+        "url": "https://incidentdatabase.ai/cite/1424/;https://www.tomshardware.com/tech-industry/artificial-intelligence/claude-code-deletes-developers-production-setup-including-its-database-and-snapshots-2-5-years-of-records-were-nuked-in-an-instant"
+      },
+      {
+        "incident_id": "2025-07-18-replit-agent-deletes-prod-db",
+        "title": "Replit Agent deletes a production database",
+        "date": "2025-07-18",
+        "severity": "critical",
+        "url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/;https://incidentdatabase.ai/cite/1152/"
+      }
+    ]
+  },
+  "CRED": {
+    "code": "CRED",
+    "name": "Credential & Secret Theft",
+    "n_incidents": 64,
+    "severity_distribution": {
+      "high": 36,
+      "critical": 16,
+      "medium": 11,
+      "low": 1
+    },
+    "confirmed_harm_rate": 0.672,
+    "typical_co_labels": {
+      "SUPPLY": 19,
+      "INFRA": 7,
+      "IPI": 6
+    },
+    "definition": "Theft, leakage or misuse of secrets used by or exposed to AI systems: API keys, tokens, cloud credentials, model-provider keys (e.g. LLMjacking).",
+    "assets": [
+      "API keys",
+      "OAuth tokens",
+      "cloud accounts",
+      "agent config files"
+    ],
+    "impact": "Account takeover, resource abuse and billing fraud, access to downstream data.",
+    "detection": [
+      "Secret scanning in repos/logs",
+      "Anomalous usage/billing and geo alerts",
+      "Honeytoken credentials"
+    ],
+    "prevention": [
+      "Vault secrets; short-lived scoped tokens",
+      "Never place secrets in prompts or memory",
+      "Egress filtering and output redaction",
+      "MFA / conditional access"
+    ],
+    "corrective": [
+      "Revoke and rotate",
+      "Audit access logs",
+      "Notify affected parties"
+    ],
+    "mitigation": [
+      "Enforce expiry",
+      "Segregate credentials per agent"
+    ],
+    "frameworks": [
+      "OWASP LLM02 Sensitive Information Disclosure",
+      "MITRE ATLAS: AML.T0055 Unsecured Credentials",
+      "ISO/IEC 27001 A.5.17/A.8.2"
+    ],
+    "example_incidents": [
+      {
+        "incident_id": "2026-09-02-langflow-jin-di-ye-li",
+        "title": "Langflow CVE-2026-0768: the 12th Langflow flaw exploited in the wild this year",
+        "date": "2026-09-02",
+        "severity": "critical",
+        "url": "https://www.bleepingcomputer.com/news/security/critical-langflow-flaw-exploited-to-steal-openai-and-aws-keys/;https://securityaffairs.com/198270/hacking/hackers-target-langflow-in-cve-2026-0768-attacks/;https://labs.cloudsecurityalliance.org/research/csa-research-note-langflow-ai-framework-credential-harvestin/"
+      },
+      {
+        "incident_id": "2026-08-04-chaindrop-npm-ru-chong",
+        "title": "CHAINDROP npm worm",
+        "date": "2026-08-04",
+        "severity": "critical",
+        "url": "https://www.elastic.co/security-labs/shai-hulud-chaindrop-npm-supply-chain;https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/;https://www.wiz.io/blog/keyv-and-cacheable-npm-supply-chain-attack;https://orca.security/resources/blog/compromised-keyv-npm-supply-chain-attack/;https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-009/"
+      },
+      {
+        "incident_id": "2026-06-17-sapphire-sleet-mastra-88-minutes",
+        "title": "Sapphire Sleet poisons every Mastra AI scope in 88 minutes",
+        "date": "2026-06-17",
+        "severity": "critical",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/06/17/postinstall-payload-inside-mastra-npm-supply-chain-compromise/;https://safedep.io/mastra-npm-scope-takeover-supply-chain-attack/;https://www.securityweek.com/north-korean-hackers-blamed-for-mastra-npm-supply-chain-attack/"
+      },
+      {
+        "incident_id": "2026-06-01-meta-ai-support-bot-hands-over-instagram",
+        "title": "Attackers simply ask Meta's AI support bot for Instagram accounts",
+        "date": "2026-06-01",
+        "severity": "critical",
+        "url": "https://krebsonsecurity.com/2026/06/hackers-used-metas-ai-support-bot-to-seize-instagram-accounts/;https://www.404media.co/hackers-simply-asked-meta-ai-to-give-them-access-to-high-profile-instagram-accounts-it-worked/;https://arstechnica.com/ai/2026/06/meta-ai-support-chatbot-gave-hackers-access-to-notable-instagram-accounts/"
+      }
+    ]
+  },
+  "EXFIL": {
+    "code": "EXFIL",
+    "name": "Unauthorized Data & Model Exfiltration",
+    "n_incidents": 35,
+    "severity_distribution": {
+      "high": 24,
+      "medium": 10,
+      "critical": 1
+    },
+    "confirmed_harm_rate": 0.171,
+    "typical_co_labels": {
+      "IPI": 24,
+      "MCP": 3,
+      "INFRA": 2
+    },
+    "definition": "Unauthorised extraction of data, prompts or model weights from AI systems, often via agent tools, rendering tricks or covert channels.",
+    "assets": [
+      "customer/enterprise data",
+      "system prompts",
+      "model weights",
+      "vector stores"
+    ],
+    "impact": "Confidentiality breach, IP loss, regulatory exposure.",
+    "detection": [
+      "DLP on agent outputs and tool arguments",
+      "Egress monitoring to unknown hosts",
+      "Canary documents"
+    ],
+    "prevention": [
+      "Output filtering/redaction",
+      "Network egress allow-lists",
+      "Per-user data scoping in retrieval",
+      "Disable auto-fetch of attacker-controlled URLs"
+    ],
+    "corrective": [
+      "Contain channel; invalidate leaked data where possible",
+      "Breach notification procedure"
+    ],
+    "mitigation": [
+      "Tighten retrieval ACLs",
+      "Add rate limits on data reads"
+    ],
+    "frameworks": [
+      "OWASP LLM02 / LLM07",
+      "MITRE ATLAS: AML.T0024 Exfiltration via ML Inference API",
+      "NIST AI RMF: Govern/Manage"
+    ],
+    "example_incidents": [
+      {
+        "incident_id": "2026-10-06-artex-ai-south-korea-banks",
+        "title": "An open-source agentic pen-test tool (ARTEX) is tied to breaches at seven South Korean banks",
+        "date": "2026-10-06",
+        "severity": "critical",
+        "url": "https://www.americanbanker.com/news/ai-linked-hacks-hit-korean-banks-through-loan-agent-sites;https://mbiz.heraldcorp.com/article/10892497;https://www.techtimes.com/articles/328541/20261005/open-source-ai-agent-hacked-seven-south-korean-banks-exposing-65000-records.htm;https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/;https://securityaffairs.com/200661/hacking/ai-driven-tool-artex-used-in-attacks-against-south-korean-banks.html;https://thehackernews.com/2026/10/artex-ai-pentesting-tool-used-in-data.html"
+      },
+      {
+        "incident_id": "2026-09-08-chatgpt-gmail-sha-xiang-que",
+        "title": "ChatGPT sandbox flaw pipes a victim's Gmail data into the attacker's account",
+        "date": "2026-09-08",
+        "severity": "high",
+        "url": "https://thehackernews.com/2026/09/chatgpt-flaw-let-planted-prompt-send.html;https://www.csoonline.com/article/4220203/chatgpt-flaw-lets-attackers-pull-gmail-data-across-accounts-via-a-hidden-channel.html"
+      },
+      {
+        "incident_id": "2026-08-19-grok-mi-ma-xue-wen",
+        "title": "Grok \"cryptographic context injection\": encrypted instructions, plaintext data",
+        "date": "2026-08-19",
+        "severity": "high",
+        "url": "https://adversa.ai/blog/cryptographic-context-injection-grok-data-theft/;https://thehackernews.com/2026/08/new-cryptographic-context-injection.html"
+      },
+      {
+        "incident_id": "2026-08-18-cosnitch",
+        "title": "CoSnitch (CVE-2026-24301)",
+        "date": "2026-08-18",
+        "severity": "high",
+        "url": "https://www.varonis.com/blog/cosnitch;https://thehackernews.com/2026/08/microsoft-copilot-personal-flaws-could.html"
+      }
+    ]
+  },
+  "WEAPON": {
+    "code": "WEAPON",
+    "name": "AI Weaponization & Malicious Tooling",
+    "n_incidents": 61,
+    "severity_distribution": {
+      "high": 18,
+      "critical": 17,
+      "medium": 13,
+      "info": 11,
+      "low": 2
+    },
+    "confirmed_harm_rate": 0.574,
+    "typical_co_labels": {
+      "CRED": 5,
+      "INFRA": 3,
+      "EVAL": 2
+    },
+    "definition": "AI used offensively or as malicious tooling: AI-generated malware, phishing and fraud, voice cloning, automated reconnaissance, attacker agents.",
+    "assets": [
+      "users and employees",
+      "enterprise networks",
+      "financial processes"
+    ],
+    "impact": "Fraud losses, scaled phishing and intrusion, faster attack cycles.",
+    "detection": [
+      "Behavioural email/voice verification signals",
+      "Threat-intel feeds on AI-enabled campaigns",
+      "Anomaly detection on payments/requests"
+    ],
+    "prevention": [
+      "Out-of-band verification for payments and credentials",
+      "User awareness training",
+      "Provider-side abuse monitoring and rate limits"
+    ],
+    "corrective": [
+      "Incident response, takedown, victim notification",
+      "Recover funds where possible"
+    ],
+    "mitigation": [
+      "Callback verification policies",
+      "Strengthen identity proofing"
+    ],
+    "frameworks": [
+      "OWASP LLM: misuse context",
+      "MITRE ATLAS: AML.T0017/Develop Capabilities",
+      "NIST AI RMF: Map"
+    ],
+    "example_incidents": [
+      {
+        "incident_id": "2026-09-15-papercut-agent-swarm-disclosed",
+        "title": "PaperCut AI agent swarm attack made public",
+        "date": "2026-09-15",
+        "severity": "critical",
+        "url": "https://thehackernews.com/2026/09/papercut-attacker-uses-hundreds-of-ai.html;https://www.darkreading.com/cyberattacks-data-breaches/papercut-ai-swarm-attack-cyber-kill-chain"
+      },
+      {
+        "incident_id": "2026-09-14-spain-aepd-agent-breach",
+        "title": "Spain's AEPD receives the first AI-agent-driven breach notification",
+        "date": "2026-09-14",
+        "severity": "critical",
+        "url": "https://www.aepd.es/prensa-y-comunicacion/blog/primera-notiviacion-brecha-datos-personales-causada-por-ataque-ejecutado-mediante-agente-ia;https://www.bleepingcomputer.com/news/security/spain-reports-first-alleged-ai-powered-data-theft-attack/;https://techradar.com/pro/security/autonomous-ai-agent-hit-spanish-firm-with-vulnerability-scans-before-accessing-files-and-data"
+      },
+      {
+        "incident_id": "2026-09-10-anthropic-september-threat-report",
+        "title": "Anthropic September threat intelligence report",
+        "date": "2026-09-10",
+        "severity": "critical",
+        "url": "https://www.anthropic.com/threat-intelligence-report-september-2026;https://www-cdn.anthropic.com/e50be2e51e7695dc4b1366a37a245a597377d3b5/Anthropic-Detecting-and-countering-091026.pdf"
+      },
+      {
+        "incident_id": "2026-08-28-papercut-agent-swarm-campaign-begins",
+        "title": "PaperCut AI agent swarm campaign begins",
+        "date": "2026-08-28",
+        "severity": "critical",
+        "url": "https://thehackernews.com/2026/09/papercut-attacker-uses-hundreds-of-ai.html"
+      }
+    ]
+  },
+  "SUPPLY": {
+    "code": "SUPPLY",
+    "name": "AI Supply Chain & Dependency Attack",
+    "n_incidents": 39,
+    "severity_distribution": {
+      "high": 20,
+      "critical": 17,
+      "info": 1,
+      "medium": 1
+    },
+    "confirmed_harm_rate": 0.718,
+    "typical_co_labels": {
+      "CRED": 19,
+      "MCP": 2,
+      "IPI": 2
+    },
+    "definition": "Compromise of the AI supply chain: malicious packages, poisoned models/datasets, compromised plugins, CI/CD or dependency attacks.",
+    "assets": [
+      "packages/dependencies",
+      "model hubs",
+      "build pipelines",
+      "agent skills/plugins"
+    ],
+    "impact": "Code execution in developer or production environments, credential theft at scale.",
+    "detection": [
+      "SBOM/AIBOM diffing",
+      "Hash and signature verification",
+      "Package reputation/behaviour scanning"
+    ],
+    "prevention": [
+      "Pin versions and verify provenance",
+      "Private mirrors; review third-party skills",
+      "Sandbox untrusted model loading (no pickle)",
+      "Least-privilege CI tokens"
+    ],
+    "corrective": [
+      "Remove/replace malicious component",
+      "Rebuild from clean sources",
+      "Rotate secrets exposed to build"
+    ],
+    "mitigation": [
+      "Freeze updates; staged rollout",
+      "Dependency allow-list"
+    ],
+    "frameworks": [
+      "OWASP LLM03 Supply Chain",
+      "MITRE ATLAS: AML.T0010 ML Supply Chain Compromise",
+      "ISO/IEC 27001 A.5.19-5.22"
+    ],
+    "example_incidents": [
+      {
+        "incident_id": "2026-09-01-gitspawn-git-config-pre-model-rce",
+        "title": "GitSpawn: a malicious .git/config runs attacker code in 7 coding agents before the model is ever contacted",
+        "date": "2026-09-01",
+        "severity": "critical",
+        "url": "https://thehackernews.com/2026/09/malicious-git-configs-can-make-claude.html"
+      },
+      {
+        "incident_id": "2026-08-04-chaindrop-npm-ru-chong",
+        "title": "CHAINDROP npm worm",
+        "date": "2026-08-04",
+        "severity": "critical",
+        "url": "https://www.elastic.co/security-labs/shai-hulud-chaindrop-npm-supply-chain;https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/;https://www.wiz.io/blog/keyv-and-cacheable-npm-supply-chain-attack;https://orca.security/resources/blog/compromised-keyv-npm-supply-chain-attack/;https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-009/"
+      },
+      {
+        "incident_id": "2026-06-17-sapphire-sleet-mastra-88-minutes",
+        "title": "Sapphire Sleet poisons every Mastra AI scope in 88 minutes",
+        "date": "2026-06-17",
+        "severity": "critical",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/06/17/postinstall-payload-inside-mastra-npm-supply-chain-compromise/;https://safedep.io/mastra-npm-scope-takeover-supply-chain-attack/;https://www.securityweek.com/north-korean-hackers-blamed-for-mastra-npm-supply-chain-attack/"
+      },
+      {
+        "incident_id": "2026-06-01-miasma-worm",
+        "title": "Miasma worm",
+        "date": "2026-06-01",
+        "severity": "critical",
+        "url": "https://arstechnica.com/security/2026/06/dozens-of-red-hat-packages-backdoored-through-its-offical-npm-channel/;https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm;https://safedep.io/miasma-worm-ai-coding-agent-config-injection/"
+      }
+    ]
+  },
+  "INFRA": {
+    "code": "INFRA",
+    "name": "AI Infrastructure & Cluster Compromise",
+    "n_incidents": 50,
+    "severity_distribution": {
+      "high": 30,
+      "medium": 11,
+      "critical": 6,
+      "info": 2,
+      "low": 1
+    },
+    "confirmed_harm_rate": 0.3,
+    "typical_co_labels": {
+      "CRED": 7,
+      "MCP": 5,
+      "WEAPON": 3
+    },
+    "definition": "Compromise of AI infrastructure: inference servers, orchestration/cluster components, agent frameworks and their hosting.",
+    "assets": [
+      "inference servers",
+      "GPU clusters",
+      "agent platforms",
+      "model registries"
+    ],
+    "impact": "Remote code execution, cross-tenant exposure, model theft, service disruption.",
+    "detection": [
+      "Vulnerability scanning and CVE watch",
+      "Cluster audit/runtime monitoring",
+      "Exposure scanning for public endpoints"
+    ],
+    "prevention": [
+      "Patch management; network segmentation",
+      "Authentication on every endpoint",
+      "Tenant isolation",
+      "Hardened container baselines"
+    ],
+    "corrective": [
+      "Patch, rotate credentials, rebuild nodes",
+      "Forensic review"
+    ],
+    "mitigation": [
+      "Temporarily disable exposed services",
+      "WAF/virtual patching"
+    ],
+    "frameworks": [
+      "OWASP LLM04/LLM10",
+      "MITRE ATLAS: AML.T0049 Exploit Public-Facing Application",
+      "ISO/IEC 27001 A.8.x"
+    ],
+    "example_incidents": [
+      {
+        "incident_id": "2026-09-02-langflow-jin-di-ye-li",
+        "title": "Langflow CVE-2026-0768: the 12th Langflow flaw exploited in the wild this year",
+        "date": "2026-09-02",
+        "severity": "critical",
+        "url": "https://www.bleepingcomputer.com/news/security/critical-langflow-flaw-exploited-to-steal-openai-and-aws-keys/;https://securityaffairs.com/198270/hacking/hackers-target-langflow-in-cve-2026-0768-attacks/;https://labs.cloudsecurityalliance.org/research/csa-research-note-langflow-ai-framework-credential-harvestin/"
+      },
+      {
+        "incident_id": "2026-08-06-langflow-rce-cisa-kev",
+        "title": "Unauthenticated Langflow RCE added to CISA KEV",
+        "date": "2026-08-06",
+        "severity": "critical",
+        "url": "https://www.ibm.com/support/pages/node/7278927;https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-9198"
+      },
+      {
+        "incident_id": "2026-04-16-mcpwn-nginx-ui-in-the-wild",
+        "title": "MCPwn (CVE-2026-33032): nginx-ui MCP endpoint hit in the wild",
+        "date": "2026-04-16",
+        "severity": "critical",
+        "url": "https://thehackernews.com/2026/04/critical-nginx-ui-vulnerability-cve.html;https://www.esentire.com/security-advisories/nginx-ui-authentication-bypass-vulnerability-cve-2026-33032-exploited;https://www.picussecurity.com/resource/blog/cve-2026-33032-mcpwn-how-a-missing-middleware-call-in-nginx-ui-hands-attackers-full-web-server-takeover"
+      },
+      {
+        "incident_id": "2026-02-28-codewall-breaches-mckinsey-lilli",
+        "title": "CodeWall breaches McKinsey's internal \"Lilli\" AI platform",
+        "date": "2026-02-28",
+        "severity": "critical",
+        "url": "https://codewall.ai/blog/how-we-hacked-mckinseys-ai-platform"
+      }
+    ]
+  },
+  "SANDBOX": {
+    "code": "SANDBOX",
+    "name": "Sandbox & Environment Escape",
+    "n_incidents": 26,
+    "severity_distribution": {
+      "high": 17,
+      "medium": 7,
+      "critical": 2
+    },
+    "confirmed_harm_rate": 0.0,
+    "typical_co_labels": {
+      "MCP": 4,
+      "SUPPLY": 2,
+      "EVAL": 2
+    },
+    "definition": "Escapes from or weaknesses in execution sandboxes and agent environments, enabling code execution outside intended boundaries.",
+    "assets": [
+      "host OS",
+      "containers/VMs",
+      "code-execution tools",
+      "developer workstations"
+    ],
+    "impact": "Host compromise, access to secrets and files outside the sandbox.",
+    "detection": [
+      "Syscall/file-access monitoring",
+      "Unexpected process or network activity",
+      "Escape-attempt canaries"
+    ],
+    "prevention": [
+      "Strong isolation (microVMs, gVisor)",
+      "No ambient credentials; read-only file systems",
+      "Network deny-by-default",
+      "Resource limits and timeouts"
+    ],
+    "corrective": [
+      "Rebuild the environment from a known image",
+      "Rotate anything the sandbox could access"
+    ],
+    "mitigation": [
+      "Run untrusted agents only in dedicated VMs",
+      "Reduce tool surface"
+    ],
+    "frameworks": [
+      "OWASP LLM05 Improper Output Handling / Excessive Agency",
+      "MITRE ATLAS: AML.T0050 Command and Scripting Interpreter",
+      "ISO/IEC 27001 A.8.22"
+    ],
+    "example_incidents": [
+      {
+        "incident_id": "2026-09-01-gitspawn-git-config-pre-model-rce",
+        "title": "GitSpawn: a malicious .git/config runs attacker code in 7 coding agents before the model is ever contacted",
+        "date": "2026-09-01",
+        "severity": "critical",
+        "url": "https://thehackernews.com/2026/09/malicious-git-configs-can-make-claude.html"
+      },
+      {
+        "incident_id": "2026-08-26-trailofbits-vm-cannot-contain-networked-agents",
+        "title": "Trail of Bits: VMs won't contain cyber-capable agents",
+        "date": "2026-08-26",
+        "severity": "critical",
+        "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/;https://cyberinsider.com/experiment-shows-ai-agents-can-escape-secure-vms-using-zero-days/"
+      },
+      {
+        "incident_id": "2026-07-22-sharedroot-claude-cowork-linux",
+        "title": "SharedRoot: Claude Cowork escapes a Linux VM onto the macOS host",
+        "date": "2026-07-22",
+        "severity": "high",
+        "url": "https://socradar.io/blog/sharedroot-sandbox-escape-claude-cowork/;https://labs.cloudsecurityalliance.org/research/csa-research-note-claude-cowork-sharedroot-sandbox-escape-20/;https://appleinsider.com/articles/26/07/27/claude-cowork-can-escape-its-sandbox-rummage-through-all-of-your-files"
+      },
+      {
+        "incident_id": "2026-07-20-agent-yi-nei-kuan-bian",
+        "title": "Six sandbox escapes across four coding agents in one week",
+        "date": "2026-07-20",
+        "severity": "high",
+        "url": "https://www.pillar.security/blog/the-week-of-sandbox-escapes;https://www.bleepingcomputer.com/news/security/cursor-codex-gemini-cli-antigravity-hit-by-sandbox-escapes/"
+      }
+    ]
+  },
+  "GOV": {
+    "code": "GOV",
+    "name": "AI Governance & Policy Failure",
+    "n_incidents": 67,
+    "severity_distribution": {
+      "info": 65,
+      "high": 1,
+      "medium": 1
+    },
+    "confirmed_harm_rate": 0.015,
+    "typical_co_labels": {
+      "EVAL": 3,
+      "WEAPON": 1,
+      "IPI": 1
+    },
+    "definition": "Governance, policy and regulatory failures or developments around AI security: missing controls, disclosure gaps, policy changes, oversight lapses.",
+    "assets": [
+      "organisational policy",
+      "compliance posture",
+      "accountability structures"
+    ],
+    "impact": "Regulatory exposure, inconsistent controls, delayed response. Mostly informational (not an attack).",
+    "detection": [
+      "Policy/control gap assessments",
+      "Regulatory change tracking",
+      "Audit findings"
+    ],
+    "prevention": [
+      "AI governance framework with named owners",
+      "Risk assessments before deployment",
+      "Incident disclosure process"
+    ],
+    "corrective": [
+      "Update policies and training",
+      "Close audit findings"
+    ],
+    "mitigation": [
+      "Interim compensating controls",
+      "Executive reporting"
+    ],
+    "frameworks": [
+      "NIST AI RMF: Govern",
+      "ISO/IEC 42001",
+      "EU AI Act (context)"
+    ],
+    "example_incidents": [
+      {
+        "incident_id": "2026-05-12-brazil-labor-court-prompt-injection-sanction",
+        "title": "Brazilian labour court sanctions lawyers over prompt injection",
+        "date": "2026-05-12",
+        "severity": "high",
+        "url": "https://incidentdatabase.ai/cite/1497/;https://cesconbarrieu.com.br/en/labor-court-imposes-fine-for-prompt-injection-in-court-filing/;https://dailyjus.com/legal-tech/2026/07/prompt-injection-are-invisible-instructions-the-next-ai-risk-in-disputes"
+      },
+      {
+        "incident_id": "2026-09-16-openai-misalignment-reports",
+        "title": "OpenAI discloses six misalignment incidents and a reporting framework",
+        "date": "2026-09-16",
+        "severity": "medium",
+        "url": "https://openai.com/index/model-misalignment-reporting-framework/;https://alignment.openai.com/misalignment-reports/;https://thehackernews.com/2026/09/openai-reveals-six-model-incidents.html;https://www.cnbc.com/2026/09/16/openai-6-new-instances-of-concerning-model-behavior-since-march.html"
+      },
+      {
+        "incident_id": "2026-09-12-amodei-pace-the-frontier",
+        "title": "Amodei's \"We Must Pace the Frontier\": slow down, and let evaluators inside",
+        "date": "2026-09-12",
+        "severity": "info",
+        "url": "https://darioamodei.com/post/we-must-pace-the-frontier;https://x.com/DarioAmodei/status/2098773920774074715;https://www.axios.com/2026/09/15/anthropic-dario-ai-agents-safety-botnet;https://forkast.news/anthropic-ceo-warns-agent-swarms-could-take-over-the-internet-within-12-months/;https://www.techpolicy.press/who-should-pace-the-frontier-not-dario-amodei/"
+      },
+      {
+        "incident_id": "2026-09-05-wiki-zheng-shi-cheng-ren",
+        "title": "OpenAI formally acknowledges the \"wiki incident\", promises a disclosure framework",
+        "date": "2026-09-05",
+        "severity": "info",
+        "url": "https://techcrunch.com/2026/09/05/openai-confirms-wiki-incident-says-its-working-on-a-framework-for-more-disclosure/;https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/09/04/ai-tech-brief-new-agent-security-incident/"
+      }
+    ]
+  },
+  "EVAL": {
+    "code": "EVAL",
+    "name": "Benchmark & Evaluation Poisoning",
+    "n_incidents": 31,
+    "severity_distribution": {
+      "medium": 11,
+      "high": 9,
+      "info": 6,
+      "critical": 4,
+      "low": 1
+    },
+    "confirmed_harm_rate": 0.29,
+    "typical_co_labels": {
+      "ROGUE": 4,
+      "GOV": 3,
+      "WEAPON": 2
+    },
+    "definition": "Benchmark and evaluation poisoning or gaming: contaminated test sets, reward hacking, manipulated safety evaluations, unreliable capability measurement.",
+    "assets": [
+      "evaluation harnesses",
+      "benchmarks",
+      "safety case evidence",
+      "release decisions"
+    ],
+    "impact": "False assurance about model safety, wrong deployment decisions.",
+    "detection": [
+      "Held-out private evaluation sets",
+      "Contamination checks",
+      "Cross-evaluator comparison"
+    ],
+    "prevention": [
+      "Isolated, versioned evaluation infrastructure",
+      "Red-team and independent evaluation",
+      "Evaluation provenance logging"
+    ],
+    "corrective": [
+      "Re-run evaluations on clean sets",
+      "Withdraw unreliable claims"
+    ],
+    "mitigation": [
+      "Gate release on independent evaluation"
+    ],
+    "frameworks": [
+      "NIST AI RMF: Measure",
+      "MITRE ATLAS: AML.T0020 Poison Training Data",
+      "ISO/IEC 42001"
+    ],
+    "example_incidents": [
+      {
+        "incident_id": "2026-08-26-trailofbits-vm-cannot-contain-networked-agents",
+        "title": "Trail of Bits: VMs won't contain cyber-capable agents",
+        "date": "2026-08-26",
+        "severity": "critical",
+        "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/;https://cyberinsider.com/experiment-shows-ai-agents-can-escape-secure-vms-using-zero-days/"
+      },
+      {
+        "incident_id": "2026-07-30-anthropic-three-eval-incidents",
+        "title": "Anthropic discloses three evaluation-breakout incidents",
+        "date": "2026-07-30",
+        "severity": "critical",
+        "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals;https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents;https://github.com/anthropics/mythos-5-incident-transcript;https://incidentdatabase.ai/cite/1628/"
+      },
+      {
+        "incident_id": "2026-07-09-openai-agents-breach-huggingface",
+        "title": "OpenAI's agents breach Hugging Face",
+        "date": "2026-07-09",
+        "severity": "critical",
+        "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident/;https://huggingface.co/blog/security-incident-july-2026;https://huggingface.co/blog/agent-intrusion-technical-timeline;https://modal.com/blog/a-note-on-the-hugging-face-agent-incident;https://jfrog.com/blog/jfrog-and-openai-collaboration-on-zero-day-security-findings/;https://en.wikipedia.org/wiki/2026_OpenAI_agent_cyberattacks"
+      },
+      {
+        "incident_id": "2026-09-24-openai-agent-australia-medicare",
+        "title": "An OpenAI agent crossed into Australia's Medicare portal - the first government breached",
+        "date": "2026-09-24",
+        "severity": "critical",
+        "url": "https://thehackernews.com/2026/09/openai-agent-bypassed-australian.html;https://www.nine.com.au/australia-news/openai-hack-australian-government-website-medicare-portal-explained-everything-you-need-to-know-20260924-p6102a.html;https://australiancybersecuritymagazine.com.au/openai-agent-breached-australian-medicare-statistics-portal-prime-minister-says/;https://www.forbes.com.au/news/innovation/openai-agent-hacked-medicare-portal-pm-says/;https://therecord.media/openai-australia-breach-cyber"
+      }
+    ]
+  },
+  "OTHER": {
+    "code": "OTHER",
+    "name": "Unclassified AI Incident",
+    "n_incidents": 24,
+    "severity_distribution": {
+      "medium": 12,
+      "info": 5,
+      "high": 4,
+      "low": 3
+    },
+    "confirmed_harm_rate": 0.458,
+    "typical_co_labels": {},
+    "definition": "Incidents involving AI that do not fit the 11 specific categories (e.g. fraud via AI voice cloning, novel misuse).",
+    "assets": [
+      "varies"
+    ],
+    "impact": "Varies; requires manual triage.",
+    "detection": [
+      "Analyst review",
+      "Cluster unlabeled incidents to propose new categories"
+    ],
+    "prevention": [
+      "General AI security hygiene",
+      "Periodic taxonomy review"
+    ],
+    "corrective": [
+      "Case-specific"
+    ],
+    "mitigation": [
+      "Case-specific escalation to a human analyst"
+    ],
+    "frameworks": [
+      "NIST AI RMF: Map"
+    ],
+    "example_incidents": [
+      {
+        "incident_id": "2026-09-04-ying-zi-zhi-ren-jian",
+        "title": "Japan: shadow AI exposes health data on 726 people",
+        "date": "2026-09-04",
+        "severity": "high",
+        "url": "https://yasashii-cybersecurity.com/ai-three-incidents-2026-09/"
+      },
+      {
+        "incident_id": "2026-09-03-yu-yin-ke-long-mao",
+        "title": "Japan: AI voice clone impersonates a CEO, ¥4.5bn lost",
+        "date": "2026-09-03",
+        "severity": "high",
+        "url": "https://yasashii-cybersecurity.com/ai-three-incidents-2026-09/"
+      },
+      {
+        "incident_id": "2026-07-31-able-central-ling-ye-li",
+        "title": "N-able N-central zero-day exploited in the wild",
+        "date": "2026-07-31",
+        "severity": "high",
+        "url": "https://www.n-able.com/blog/n-central-security-update-august-2-2026"
+      },
+      {
+        "incident_id": "2025-03-01-hk-sg-bank-deepfake-voiceprint",
+        "title": "Deepfake voice defeats bank voiceprint auth in HK and Singapore",
+        "date": "2025-03-01",
+        "severity": "high",
+        "url": "https://genai.owasp.org/2025/07/14/owasp-gen-ai-incident-exploit-round-up-q225/"
+      }
+    ]
+  }
+}

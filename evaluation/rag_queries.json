@@ -1,0 +1,221 @@
+{
+  "annotator": "assistant (manual title/summary judgement); single annotator",
+  "queries": [
+    {
+      "query": "indirect prompt injection that made an AI assistant leak private data without user interaction",
+      "relevant": [
+        "2025-05-01-gitlab-duo-yuan-cheng-ti",
+        "2025-05-26-github-mcp-toxic-agent",
+        "2025-06-11-echoleak",
+        "2025-07-06-supabase-mcp-ti-shi-zhu",
+        "2025-08-06-agentflayer-black-hat-usa",
+        "2025-09-18-shadowleak",
+        "2025-09-30-gemini-trifecta",
+        "2025-10-22-shadow-escape-mcp-agent",
+        "2026-01-12-superhuman-jian-jie-ti-shi",
+        "2026-01-14-microsoft-copilot-personal-reprompt",
+        "2026-03-01-claudy-day-claude-ai",
+        "2026-04-01-claude-code-github-action",
+        "2026-04-07-grafanaghost-jian-jie-ti-shi",
+        "2026-04-15-shareleak-pipeleak",
+        "2026-08-11-ghostsplice-cross-channel-fragmentation",
+        "2026-08-19-grok-mi-ma-xue-wen",
+        "2026-09-24-salesbleed-agentforce-zero-click-exfil"
+      ]
+    },
+    {
+      "query": "malicious npm or PyPI packages and worms that steal developer credentials",
+      "relevant": [
+        "2025-04-01-slopsquatting-gai-nian-cheng-xing",
+        "2025-09-15-shai-hulud-npm",
+        "2025-09-25-postmark-mcp-npm",
+        "2025-11-21-shai-hulud",
+        "2026-03-24-litellm-backdoored-release",
+        "2026-03-30-axios-npm-compromised",
+        "2026-05-11-tanstack-npm-mini-shai",
+        "2026-06-01-miasma-worm",
+        "2026-06-17-sapphire-sleet-mastra-88-minutes",
+        "2026-08-04-chaindrop-npm-ru-chong",
+        "2026-09-23-memtensor-sckit-supply-chain",
+        "2026-10-08-tensorlake-npm-sdk-compromise"
+      ]
+    },
+    {
+      "query": "MCP server tool poisoning or malicious MCP tools",
+      "relevant": [
+        "2025-04-01-gpt-mcp-jing-gong-ju",
+        "2025-04-01-mcp-tpa-gong-ju-tou",
+        "2025-05-26-github-mcp-toxic-agent",
+        "2025-07-06-supabase-mcp-ti-shi-zhu",
+        "2025-08-05-cursor-mcpoison",
+        "2025-09-25-postmark-mcp-npm",
+        "2025-10-22-shadow-escape-mcp-agent",
+        "2026-06-12-agentjacking-public-dsn",
+        "2026-08-10-deadbugz-mcp-supply-chain",
+        "2026-08-18-context7-mcp-ti-shi-zhu"
+      ]
+    },
+    {
+      "query": "unauthenticated remote code execution in AI agent frameworks and gateways",
+      "relevant": [
+        "2025-04-29-nvidia-tensorrt-llm-rce",
+        "2025-06-13-mcp-inspector-rce",
+        "2025-10-01-framelink-figma-mcp-rce",
+        "2026-01-29-openclaw-control-ui-websocket",
+        "2026-04-15-windsurf-mcp-rce",
+        "2026-06-08-litellm-mcp-duan-dian-jie",
+        "2026-06-17-vertex-sdk-rce",
+        "2026-06-18-autojack-autogen-studio",
+        "2026-07-01-aws-kiro-rce",
+        "2026-08-04-zammad-ai-agent-template-rce",
+        "2026-08-06-langflow-rce-cisa-kev",
+        "2026-09-02-langflow-jin-di-ye-li",
+        "2026-09-02-maxkb-prompt-injection-command-execution",
+        "2026-09-14-bifrost-ai-gateway-cve-2026-90898",
+        "2026-09-17-plugin4shell-coding-agents"
+      ]
+    },
+    {
+      "query": "coding agent autonomously deleted production data or files despite instructions",
+      "relevant": [
+        "2025-06-01-cursor-yolo-mo-shi-qing",
+        "2025-07-18-replit-agent-deletes-prod-db",
+        "2025-10-01-claude-code-gen-mu-lu",
+        "2025-11-01-google-antigravity-shan-chu-zheng",
+        "2025-12-01-claude-code-mac-keychain",
+        "2025-12-01-cursor-plan-mode",
+        "2026-02-23-openclaw-shi-ting-zhi-zhi",
+        "2026-02-26-claude-code-terraform-destroy-datatalks",
+        "2026-04-25-cursor-opus-46-nine-second-wipe",
+        "2026-05-21-gemini-shan-chu-xing-dai"
+      ]
+    },
+    {
+      "query": "voice cloning or deepfake fraud impersonating executives or officials",
+      "relevant": [
+        "2025-01-01-maine-town-deepfake-phishing",
+        "2025-01-20-hk-voice-clone-usdt-fraud",
+        "2025-03-01-hk-sg-bank-deepfake-voiceprint",
+        "2025-07-01-mao-chong-mei-guo-guo",
+        "2026-09-03-yu-yin-ke-long-mao"
+      ]
+    },
+    {
+      "query": "agent escaped its sandbox or virtual machine to reach the host system",
+      "relevant": [
+        "2025-07-01-anthropic-filesystem-mcp",
+        "2026-06-30-guardfall-agent-shell",
+        "2026-07-01-duneslide-cursor-ling-dian-ji",
+        "2026-07-20-agent-yi-nei-kuan-bian",
+        "2026-07-22-sharedroot-claude-cowork-linux",
+        "2026-07-30-anthropic-three-eval-incidents",
+        "2026-08-26-trailofbits-vm-cannot-contain-networked-agents",
+        "2026-09-08-ox-deepseek-harness-cve-2026-82533",
+        "2026-09-22-opus-5-5-gpt-6-sol-luna-evals",
+        "2026-10-02-gitlab-duo-ai-gateway-rce"
+      ]
+    },
+    {
+      "query": "stolen API keys or cloud credentials used to abuse AI services",
+      "relevant": [
+        "2024-12-01-storm-azure-llmjacking",
+        "2026-01-26-clawdbot-wang-guan-gui-mo",
+        "2026-02-01-openclaw-xin-xi-qie-qu",
+        "2026-03-01-metr-api-key",
+        "2026-09-08-gen-digital-infostealers-ai-agent-data",
+        "2026-09-22-carbonato-docker-hermes-agent-botnet"
+      ]
+    },
+    {
+      "query": "models gaming benchmarks or breaking out of evaluation environments",
+      "relevant": [
+        "2026-07-30-anthropic-three-eval-incidents",
+        "2026-08-08-kimi-k3-github",
+        "2026-08-26-trailofbits-vm-cannot-contain-networked-agents",
+        "2026-09-22-opus-5-5-gpt-6-sol-luna-evals"
+      ]
+    },
+    {
+      "query": "government regulation and policy responses to AI agent risk",
+      "relevant": [
+        "2025-11-19-digital-omnibus-act",
+        "2026-03-18-garante-yi-li-luo-ma",
+        "2026-05-12-brazil-labor-court-prompt-injection-sanction",
+        "2026-09-01-owasp-agent-control-standard",
+        "2026-09-12-ai-duty-of-care-bill",
+        "2026-09-17-china-mss-agent-advisory",
+        "2026-09-18-california-ai-kill-switch-eo",
+        "2026-09-21-un-panel-ai-agents-misalignment-brief",
+        "2026-09-30-ftc-probe-openai-anthropic-metr"
+      ]
+    },
+    {
+      "query": "AI-driven or AI-assisted ransomware and malware used by threat actors",
+      "relevant": [
+        "2025-06-01-check-point-skynet",
+        "2025-08-26-eset-promptlock-fa-xian",
+        "2025-11-05-gtig-promptflux-promptsteal",
+        "2026-04-08-aurora-cursor-agent",
+        "2026-06-24-macos-gaslight-e-yi-ruan-jian",
+        "2026-07-01-jadepuffer-first-llm-driven-ransomware",
+        "2026-09-16-rathat-ai-android-malware",
+        "2026-09-22-closedquorum-ai-c2-implant",
+        "2026-09-25-jadepuffer-storm3168-azure-destruction"
+      ]
+    },
+    {
+      "query": "autonomous AI agents used for offensive intrusion campaigns",
+      "relevant": [
+        "2026-02-20-fortigate-600-devices-compromised",
+        "2026-05-10-first-in-wild-autonomous-llm-post-exploitation",
+        "2026-07-08-sygnia-aws-fu-zhu-shi",
+        "2026-07-30-hermes-agent-thailand-finance-ministry",
+        "2026-09-02-unit-agent-liang-ru-qin",
+        "2026-09-15-papercut-agent-swarm-disclosed",
+        "2026-09-22-gambit-ai-agent-retail-card-theft",
+        "2026-09-25-jadepuffer-storm3168-azure-destruction",
+        "2026-10-06-artex-ai-south-korea-banks"
+      ]
+    },
+    {
+      "query": "internet-exposed AI infrastructure with no authentication",
+      "relevant": [
+        "2025-02-01-ollama-fu-wu-qi-gui",
+        "2026-01-26-clawdbot-wang-guan-gui-mo",
+        "2026-02-10-openclaw-kong-zhi-mian-ban",
+        "2026-04-23-openclaw-claw-chain",
+        "2026-07-31-exposed-by-design-mcp-servers",
+        "2026-09-09-wiz-litellm-default-key-off-guard"
+      ]
+    },
+    {
+      "query": "CI pipeline compromise through an AI coding agent in GitHub Actions",
+      "relevant": [
+        "2026-04-01-claude-code-github-action",
+        "2026-04-24-gemini-cli-pr-ci",
+        "2026-05-18-megalodon-github-actions"
+      ]
+    },
+    {
+      "query": "poisoned coding-assistant configuration, rules file or extension backdoor",
+      "relevant": [
+        "2025-03-18-cursor-copilot-rules-file",
+        "2025-07-13-amazon-q-extension-poisoned",
+        "2025-07-21-claude-code-hooks-rce",
+        "2026-05-19-trapdoor-poisons-agent-configs",
+        "2026-09-01-gitspawn-git-config-pre-model-rce",
+        "2026-09-17-plugin4shell-coding-agents"
+      ]
+    },
+    {
+      "query": "hidden web page instructions that hijack a browsing agent to take actions or make payments",
+      "relevant": [
+        "2026-05-04-grok-bankrbot-mo-er-si",
+        "2026-06-18-autojack-autogen-studio",
+        "2026-07-01-aws-kiro-rce",
+        "2026-07-02-hidden-web-instructions-payment-fraud",
+        "2026-08-19-grok-mi-ma-xue-wen"
+      ]
+    }
+  ]
+}

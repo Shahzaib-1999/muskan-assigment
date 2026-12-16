@@ -1,0 +1,219 @@
+{
+  "report_id": "IR-2025-06-11-echoleak",
+  "approval_status": "PENDING_HUMAN_REVIEW",
+  "generated_for": "analyst review (advisory; no production changes performed)",
+  "incident_id": "2025-06-11-echoleak",
+  "title": "EchoLeak (CVE-2025-32711)",
+  "executive_summary": "Disclosed by Aim Security. The first zero-click AI agent vulnerability, CVSS 9.3. A single email could make M365 Copilot carry OneDrive/SharePoint/Teams data out; it used reference-style Markdown image links to bypass link sanitization. Introduced the attack paradigm \"LLM Scope Violation\" (untrusted input treated as trusted instructions). The first \"no user action required\" AI CVE from Microsoft, fixed server-side, with no known in-the-wild exploitation",
+  "classification": {
+    "attack_codes": [
+      "IPI",
+      "EXFIL"
+    ],
+    "names": [
+      "Indirect Prompt Injection (IPI)",
+      "Unauthorized Data & Model Exfiltration"
+    ],
+    "multi_label": true
+  },
+  "severity": {
+    "archived": "high",
+    "predicted": "high",
+    "probabilities": {
+      "info": 0.005,
+      "medium": 0.012,
+      "high": 0.973,
+      "critical": 0.01
+    }
+  },
+  "affected_assets": [
+    "agent context window",
+    "browsing/email/ticketing connectors",
+    "customer/enterprise data",
+    "downstream tools",
+    "model weights",
+    "system prompts",
+    "vector stores"
+  ],
+  "impact": [
+    "Goal hijack, covert exfiltration, unauthorised actions performed with user privileges.",
+    "Confidentiality breach, IP loss, regulatory exposure."
+  ],
+  "confidence": {
+    "archive_grade": "a",
+    "model_confidence": 0.973,
+    "uncertain": false
+  },
+  "harm_status": {
+    "archived_confirmed": false,
+    "predicted_p_harm": 0.017,
+    "caveat": "'Not confirmed' does not prove that no harm occurred."
+  },
+  "related_incidents": [
+    {
+      "incident_id": "2025-08-01-cursor-curxecute",
+      "title": "Cursor CurXecute (CVE-2025-54135)",
+      "similarity": 0.555
+    },
+    {
+      "incident_id": "2026-06-15-searchleak",
+      "title": "SearchLeak (CVE-2026-42824)",
+      "similarity": 0.5456
+    },
+    {
+      "incident_id": "2026-09-17-plugin4shell-coding-agents",
+      "title": "Plugin4Shell: a zero-click RCE chain hits four AI coding agents",
+      "similarity": 0.3765
+    },
+    {
+      "incident_id": "2026-08-18-cosnitch",
+      "title": "CoSnitch (CVE-2026-24301)",
+      "similarity": 0.3553
+    }
+  ],
+  "model_predictions": {
+    "severity": {
+      "predicted_severity": "high",
+      "probabilities": {
+        "info": 0.005,
+        "medium": 0.012,
+        "high": 0.973,
+        "critical": 0.01
+      },
+      "confidence": 0.973,
+      "normalized_entropy": 0.108,
+      "uncertain": false,
+      "attack_codes_used": [
+        "IPI",
+        "EXFIL"
+      ],
+      "model": "XGBoost",
+      "caveat": "'low' severity is not modelled (n=9). Small training set; treat as decision support only."
+    },
+    "harm": {
+      "p_harm_confirmed": 0.017,
+      "predicted": false,
+      "uncertain": false,
+      "attack_codes_used": [
+        "IPI",
+        "EXFIL"
+      ],
+      "model": "SVM (RBF)",
+      "caveat": "'Not confirmed' does not prove that no harm occurred."
+    },
+    "in_training_set": true,
+    "warning": "This incident was part of the model's training data; predictions are in-sample and optimistic."
+  },
+  "risk_assessment": {
+    "S": 74.6,
+    "H": 1.7,
+    "E": 95.0,
+    "A": 75.0,
+    "R": 56.9,
+    "band": "HIGH",
+    "weights": {
+      "S": 0.4,
+      "H": 0.3,
+      "E": 0.2,
+      "A": 0.1
+    },
+    "disclaimer": "Illustrative heuristic, not a validated standard."
+  },
+  "containment_and_mitigation": {
+    "containment": [
+      "Strip active content",
+      "Constrain agent to read-only until validated",
+      "Quarantine poisoned source"
+    ],
+    "per_category": {
+      "IPI": [
+        "Strip active content",
+        "Constrain agent to read-only until validated",
+        "Quarantine poisoned source",
+        "Clear contaminated agent memory/context",
+        "Rotate any exposed credentials"
+      ],
+      "EXFIL": [
+        "Tighten retrieval ACLs",
+        "Add rate limits on data reads",
+        "Contain channel; invalidate leaked data where possible",
+        "Breach notification procedure"
+      ]
+    }
+  },
+  "prevention": {
+    "IPI": [
+      "Treat all retrieved content as untrusted data, separate from instructions",
+      "Privilege separation / dual-LLM or planner-executor patterns",
+      "Output and egress allow-lists; no auto-rendering of remote content",
+      "Human approval for sensitive actions"
+    ],
+    "EXFIL": [
+      "Output filtering/redaction",
+      "Network egress allow-lists",
+      "Per-user data scoping in retrieval",
+      "Disable auto-fetch of attacker-controlled URLs"
+    ]
+  },
+  "detection": {
+    "IPI": [
+      "Scan retrieved content for instruction-like patterns",
+      "Detect tool calls that were not implied by the user's request",
+      "Monitor egress after untrusted-content ingestion"
+    ],
+    "EXFIL": [
+      "DLP on agent outputs and tool arguments",
+      "Egress monitoring to unknown hosts",
+      "Canary documents"
+    ]
+  },
+  "governance_implications": [
+    "Treat retrieved content as untrusted input; require documented risk acceptance for agents with write/egress rights (OWASP LLM01).",
+    "Classify data reachable by agents; apply DLP and breach-notification procedures."
+  ],
+  "frameworks": [
+    "MITRE ATLAS: AML.T0024 Exfiltration via ML Inference API",
+    "MITRE ATLAS: AML.T0051.001 Indirect Prompt Injection",
+    "NIST AI RMF: Govern/Manage",
+    "NIST AI RMF: Measure",
+    "OWASP LLM01 Prompt Injection",
+    "OWASP LLM02 / LLM07"
+  ],
+  "citations": [
+    {
+      "incident_id": "2025-06-11-echoleak",
+      "url": "https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html;https://www.businesswire.com/news/home/20250611349150/en",
+      "verified": true
+    },
+    {
+      "incident_id": "2025-08-01-cursor-curxecute",
+      "url": "https://www.tenable.com/blog/faq-cve-2025-54135-cve-2025-54136-vulnerabilities-in-cursor-curxecute-mcpoison",
+      "verified": true
+    },
+    {
+      "incident_id": "2026-06-15-searchleak",
+      "url": "https://www.varonis.com/blog/searchleak;https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-42824",
+      "verified": true
+    },
+    {
+      "incident_id": "2026-09-17-plugin4shell-coding-agents",
+      "url": "https://www.theregister.com/security/2026/09/17/ai-coding-agents-0-click-rce-flaw-could-hand-attackers-keys-to-the-kingdom/5297335;https://www.helpnetsecurity.com/2026/09/18/plugin4shell-ai-coding-agents-vulnerability/;https://cybersecuritynews.com/plugin4shell-zero-click-rce/",
+      "verified": true
+    },
+    {
+      "incident_id": "2026-08-18-cosnitch",
+      "url": "https://www.varonis.com/blog/cosnitch;https://thehackernews.com/2026/08/microsoft-copilot-personal-flaws-could.html",
+      "verified": true
+    }
+  ],
+  "citations_all_verified": true,
+  "human_approval": {
+    "status": "PENDING_HUMAN_REVIEW",
+    "required_for": [
+      "any containment action",
+      "credential rotation",
+      "customer notification"
+    ],
+    "approver": null
+  }
+}

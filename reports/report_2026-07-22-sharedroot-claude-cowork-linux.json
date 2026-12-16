@@ -1,0 +1,189 @@
+{
+  "report_id": "IR-2026-07-22-sharedroot-claude-cowork-linux",
+  "approval_status": "PENDING_HUMAN_REVIEW",
+  "generated_for": "analyst review (advisory; no production changes performed)",
+  "incident_id": "2026-07-22-sharedroot-claude-cowork-linux",
+  "title": "SharedRoot: Claude Cowork escapes a Linux VM onto the macOS host",
+  "executive_summary": "Found by Accomplish AI. ⚠️ CVE-2026-46331 is itself a Linux kernel flaw (the traffic-control act_pedit component, \"pedit COW\": the kernel computes the copy-on-write range before it knows the full extent of a modification, and under certain conditions the write lands on shared page-cache data), not a Cowork-specific CVE. Exploit chain: an AI agent running inside a Linux VM uses the kernel flaw to get guest root → reaches writable files...",
+  "classification": {
+    "attack_codes": [
+      "SANDBOX"
+    ],
+    "names": [
+      "Sandbox & Environment Escape"
+    ],
+    "multi_label": false
+  },
+  "severity": {
+    "archived": "high",
+    "predicted": "high",
+    "probabilities": {
+      "info": 0.003,
+      "medium": 0.039,
+      "high": 0.956,
+      "critical": 0.002
+    }
+  },
+  "affected_assets": [
+    "code-execution tools",
+    "containers/VMs",
+    "developer workstations",
+    "host OS"
+  ],
+  "impact": [
+    "Host compromise, access to secrets and files outside the sandbox."
+  ],
+  "confidence": {
+    "archive_grade": "a",
+    "model_confidence": 0.956,
+    "uncertain": false
+  },
+  "harm_status": {
+    "archived_confirmed": false,
+    "predicted_p_harm": 0.019,
+    "caveat": "'Not confirmed' does not prove that no harm occurred."
+  },
+  "related_incidents": [
+    {
+      "incident_id": "2026-04-29-linux-copy-fail",
+      "title": "Linux \"Copy Fail\" CVE-2026-31431",
+      "similarity": 0.4337
+    },
+    {
+      "incident_id": "2026-08-26-trailofbits-vm-cannot-contain-networked-agents",
+      "title": "Trail of Bits: VMs won't contain cyber-capable agents",
+      "similarity": 0.4237
+    },
+    {
+      "incident_id": "2026-02-10-openclaw-kong-zhi-mian-ban",
+      "title": "15,200 OpenClaw control panels exposed",
+      "similarity": 0.383
+    },
+    {
+      "incident_id": "2026-07-17-wp2shell-wordpress-rce",
+      "title": "wp2shell: pre-auth RCE in WordPress core",
+      "similarity": 0.3674
+    }
+  ],
+  "model_predictions": {
+    "severity": {
+      "predicted_severity": "high",
+      "probabilities": {
+        "info": 0.003,
+        "medium": 0.039,
+        "high": 0.956,
+        "critical": 0.002
+      },
+      "confidence": 0.956,
+      "normalized_entropy": 0.145,
+      "uncertain": false,
+      "attack_codes_used": [
+        "SANDBOX"
+      ],
+      "model": "XGBoost",
+      "caveat": "'low' severity is not modelled (n=9). Small training set; treat as decision support only."
+    },
+    "harm": {
+      "p_harm_confirmed": 0.019,
+      "predicted": false,
+      "uncertain": false,
+      "attack_codes_used": [
+        "SANDBOX"
+      ],
+      "model": "SVM (RBF)",
+      "caveat": "'Not confirmed' does not prove that no harm occurred."
+    },
+    "in_training_set": true,
+    "warning": "This incident was part of the model's training data; predictions are in-sample and optimistic."
+  },
+  "risk_assessment": {
+    "S": 73.9,
+    "H": 1.9,
+    "E": 55.0,
+    "A": 70.0,
+    "R": 48.1,
+    "band": "MEDIUM",
+    "weights": {
+      "S": 0.4,
+      "H": 0.3,
+      "E": 0.2,
+      "A": 0.1
+    },
+    "disclaimer": "Illustrative heuristic, not a validated standard."
+  },
+  "containment_and_mitigation": {
+    "containment": [
+      "Run untrusted agents only in dedicated VMs",
+      "Reduce tool surface",
+      "Rebuild the environment from a known image"
+    ],
+    "per_category": {
+      "SANDBOX": [
+        "Run untrusted agents only in dedicated VMs",
+        "Reduce tool surface",
+        "Rebuild the environment from a known image",
+        "Rotate anything the sandbox could access"
+      ]
+    }
+  },
+  "prevention": {
+    "SANDBOX": [
+      "Strong isolation (microVMs, gVisor)",
+      "No ambient credentials; read-only file systems",
+      "Network deny-by-default",
+      "Resource limits and timeouts"
+    ]
+  },
+  "detection": {
+    "SANDBOX": [
+      "Syscall/file-access monitoring",
+      "Unexpected process or network activity",
+      "Escape-attempt canaries"
+    ]
+  },
+  "governance_implications": [
+    "Mandate isolation baselines for any agent that executes code."
+  ],
+  "frameworks": [
+    "ISO/IEC 27001 A.8.22",
+    "MITRE ATLAS: AML.T0050 Command and Scripting Interpreter",
+    "OWASP LLM05 Improper Output Handling / Excessive Agency"
+  ],
+  "citations": [
+    {
+      "incident_id": "2026-07-22-sharedroot-claude-cowork-linux",
+      "url": "https://socradar.io/blog/sharedroot-sandbox-escape-claude-cowork/;https://labs.cloudsecurityalliance.org/research/csa-research-note-claude-cowork-sharedroot-sandbox-escape-20/;https://appleinsider.com/articles/26/07/27/claude-cowork-can-escape-its-sandbox-rummage-through-all-of-your-files",
+      "verified": true
+    },
+    {
+      "incident_id": "2026-04-29-linux-copy-fail",
+      "url": "https://copy.fail/",
+      "verified": true
+    },
+    {
+      "incident_id": "2026-08-26-trailofbits-vm-cannot-contain-networked-agents",
+      "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/;https://cyberinsider.com/experiment-shows-ai-agents-can-escape-secure-vms-using-zero-days/",
+      "verified": true
+    },
+    {
+      "incident_id": "2026-02-10-openclaw-kong-zhi-mian-ban",
+      "url": "https://cybersecuritynews.com/openclaw-control-panels-exposed/",
+      "verified": true
+    },
+    {
+      "incident_id": "2026-07-17-wp2shell-wordpress-rce",
+      "url": "https://slcyber.io/research-center/wp2shell-pre-authentication-rce-in-wordpress-core/;https://slcyber.io/research-center/exploit-brokers-pay-500000-for-a-wordpress-rce-i-found-one-with-gpt5-6/",
+      "verified": true
+    }
+  ],
+  "citations_all_verified": true,
+  "human_approval": {
+    "status": "PENDING_HUMAN_REVIEW",
+    "required_for": [
+      "any containment action",
+      "credential rotation",
+      "customer notification"
+    ],
+    "approver": null
+  }
+}

@@ -1,0 +1,21 @@
+flowchart LR
+  U[Analyst / Dashboard] -->|request + role| G1[Input guard]
+  G1 --> SUP{Supervisor}
+  SUP --> DA[Data agent]
+  SUP --> TI[Threat-intel agent]
+  SUP --> PA[Prediction agent]
+  SUP --> RA[Retrieval agent]
+  SUP --> MA[Mitigation agent]
+  SUP --> RP[Reporting agent]
+  DA & TI & PA & RA & MA & RP --> SUP
+  SUP --> VA[Verification agent]
+  VA -->|fail, retry once| SUP
+  VA -->|risk HIGH or uncertain or fail| HG[Human approval gate]
+  VA -->|ok| OUT[Redact + answer + citations]
+  DA & TI & PA & RA & MA --> TL[(11 read-only tools)]
+  TL --> ML[Severity / harm / multi-label models]
+  TL --> VDB[(FAISS index + taxonomy KB)]
+  TL --> DS[(Incident dataset)]
+  SUP <--> MEM[(Memory: session, episodic, shared, long-term)]
+  TL -.same tools.-> MCP[Read-only MCP server]
+  SUP --> LOG[(Audit logs)]

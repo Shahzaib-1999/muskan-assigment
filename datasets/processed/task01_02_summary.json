@@ -1,0 +1,187 @@
+{
+  "before": {
+    "shape": [
+      395,
+      17
+    ],
+    "dtypes": {
+      "incident_id": "str",
+      "date": "str",
+      "year": "int64",
+      "month": "str",
+      "title": "str",
+      "attack_type_code": "str",
+      "attack_type_name": "str",
+      "incident_kind": "str",
+      "severity": "str",
+      "confidence_level": "str",
+      "real_harm_confirmed": "bool",
+      "ai_involvement": "str",
+      "region": "str",
+      "is_landmark_event": "bool",
+      "summary": "str",
+      "source_count": "int64",
+      "primary_source_url": "str"
+    },
+    "missing": {
+      "incident_id": 0,
+      "date": 0,
+      "year": 0,
+      "month": 0,
+      "title": 0,
+      "attack_type_code": 0,
+      "attack_type_name": 0,
+      "incident_kind": 0,
+      "severity": 0,
+      "confidence_level": 0,
+      "real_harm_confirmed": 0,
+      "ai_involvement": 0,
+      "region": 0,
+      "is_landmark_event": 0,
+      "summary": 0,
+      "source_count": 0,
+      "primary_source_url": 0
+    },
+    "duplicate_rows": 0,
+    "duplicate_ids": 0,
+    "date_range": [
+      "2024-12-01",
+      "2026-10-09"
+    ],
+    "n_unique": {
+      "incident_id": 395,
+      "date": 241,
+      "year": 3,
+      "month": 23,
+      "title": 395,
+      "attack_type_code": 55,
+      "attack_type_name": 55,
+      "incident_kind": 5,
+      "severity": 5,
+      "confidence_level": 4,
+      "real_harm_confirmed": 2,
+      "ai_involvement": 4,
+      "region": 19,
+      "is_landmark_event": 2,
+      "summary": 395,
+      "source_count": 1,
+      "primary_source_url": 353
+    },
+    "provenance": {
+      "source": "Orca AI Incident Archive (Continuum-AI-Corp/Orca-AI-Incident-Archive), supplied CSV",
+      "license": "NOT verified offline - open the repo LICENSE file and cite it in the report.",
+      "note": "Records are curated/secondary; counts reflect archive coverage, not global attack prevalence."
+    }
+  },
+  "after": {
+    "shape": [
+      395,
+      58
+    ],
+    "missing_total": 353,
+    "leak_sentences_removed": 37,
+    "imbalance": {
+      "severity": {
+        "high": 157,
+        "medium": 94,
+        "info": 87,
+        "critical": 48,
+        "low": 9
+      },
+      "harm": {
+        "0": 254,
+        "1": 141
+      },
+      "atk_MCP": 31,
+      "atk_IPI": 52,
+      "atk_ROGUE": 31,
+      "atk_CRED": 64,
+      "atk_EXFIL": 35,
+      "atk_WEAPON": 61,
+      "atk_SUPPLY": 39,
+      "atk_INFRA": 50,
+      "atk_SANDBOX": 26,
+      "atk_GOV": 67,
+      "atk_EVAL": 31,
+      "atk_OTHER": 24
+    },
+    "constant_columns": [
+      "source_count"
+    ],
+    "split_sizes": {
+      "train": 316,
+      "test": 79
+    },
+    "split_date_cut": "2026-09-04"
+  },
+  "attribute_dictionary": {
+    "incident_id": [
+      "identifier",
+      "Unique key 'YYYY-MM-DD-slug'; used for citations. Not a model feature."
+    ],
+    "date": [
+      "temporal",
+      "Date the item was recorded; drives time-series and chronological splits."
+    ],
+    "year": [
+      "numeric/temporal",
+      "Derived from date (redundant)."
+    ],
+    "month": [
+      "temporal (str)",
+      "YYYY-MM bucket; basis of monthly forecasting."
+    ],
+    "title": [
+      "text",
+      "Short headline; NLP input."
+    ],
+    "attack_type_code": [
+      "categorical multi-label",
+      "';'-separated codes from 12 base categories; multi-label TARGET."
+    ],
+    "attack_type_name": [
+      "categorical",
+      "Human name of the code(s); redundant with code (leakage for label tasks)."
+    ],
+    "incident_kind": [
+      "categorical",
+      "incident/research/policy/vulnerability/report. Almost determines severity='info' (leakage risk)."
+    ],
+    "severity": [
+      "ordinal categorical",
+      "info<low<medium<high<critical; TARGET for severity task."
+    ],
+    "confidence_level": [
+      "ordinal categorical",
+      "Evidence grade a(best)..d."
+    ],
+    "real_harm_confirmed": [
+      "boolean",
+      "TARGET for harm task. False != 'no harm occurred', only 'not confirmed'."
+    ],
+    "ai_involvement": [
+      "categorical",
+      "confirmed/disputed/unverified/not-applicable."
+    ],
+    "region": [
+      "categorical multi-valued",
+      "';'-separated geography; GLOBAL dominates."
+    ],
+    "is_landmark_event": [
+      "boolean",
+      "Curator flag for notable events; correlates with critical severity (leakage risk)."
+    ],
+    "summary": [
+      "text",
+      "Long description; NLP/RAG input. Contains embedded label sentence -> stripped."
+    ],
+    "source_count": [
+      "numeric",
+      "Number of sources; constant (=1) in this release -> zero information."
+    ],
+    "primary_source_url": [
+      "text/URL",
+      "Citation source; used for provenance and RAG citations."
+    ]
+  }
+}
